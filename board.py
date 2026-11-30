@@ -40,6 +40,9 @@ class Board:
         # Setting the attributes
         self.width = width
         self.height = height
+
+        self.__squares = [Square(*i, self.data["squares"]) for i in self.data["layout"]]
+
         # self.__service_board = Square('service_board',self.data.get("squares"))
 
         # Building a Square object for every name in the layout.
@@ -96,10 +99,17 @@ class Board:
         else:
             self.__height = height
 
-    def colition(self):
-        for i in self.data.get("layout"):
-            if (i[1] < self.chef_lower.x <i[1]+self.data["squares"]["width"]) and (i[2] < self.chef_lower.y < i[2]+self.data["squares"]["width"]):
-                self.chef_lower.colition = True
+    def __blocked(self, chef, direction: str) -> bool:
+        """True if moving the chef one pixel in that direction would overlap any square"""
+        dx, dy = {"left": (-1, 0), "right": (1, 0),
+                "up": (0, -1), "down": (0, 1)}[direction]
+        nx, ny = chef.x + dx, chef.y + dy
+        w, h = chef.image[3], chef.image[4]
+        return any(sq.overlaps(nx, ny, w, h) for sq in self.__squares)
+
+    def __move_chef(self, chef, direction: str):
+        if not self.__blocked(chef, direction):
+            chef.move(direction)
                 
 
     def update(self):
@@ -109,20 +119,19 @@ class Board:
         program if Q key is pressed and to move the chef horizontally if an 
         arrow key is pressed."""
         # To exit the game
-        
-        self.colition()
+
 
         if pyxel.btn(pyxel.KEY_Q):
             pyxel.quit()
         # To move the chef
-        if pyxel.btn(pyxel.KEY_LEFT) and not self.chef_lower.colition:
-            self.chef_lower.move("left")#, self.width, self.height)
-        if pyxel.btn(pyxel.KEY_RIGHT) and not self.chef_lower.colition:
-            self.chef_lower.move("right")#, self.width, self.height)
-        if pyxel.btn(pyxel.KEY_UP) and not self.chef_lower.colition:
-            self.chef_lower.move("up")#, self.width, self.height)
-        if pyxel.btn(pyxel.KEY_DOWN) and not self.chef_lower.colition:
-            self.chef_lower.move("down")#, self.width, self.height)
+        if pyxel.btn(pyxel.KEY_LEFT):
+            self.__move_chef(self.chef_lower,"left")#, self.width, self.height)
+        if pyxel.btn(pyxel.KEY_RIGHT):
+            self.__move_chef(self.chef_lower,"right")#, self.width, self.height)
+        if pyxel.btn(pyxel.KEY_UP):
+            self.__move_chef(self.chef_lower,"up")#, self.width, self.height)
+        if pyxel.btn(pyxel.KEY_DOWN):
+            self.__move_chef(self.chef_lower,"down")#, self.width, self.height)
 
         if pyxel.btn(pyxel.KEY_A) and not self.chef_upper.colition:
             self.chef_upper.move("left")#, self.width, self.height)

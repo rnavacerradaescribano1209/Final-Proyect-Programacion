@@ -12,7 +12,6 @@ class Chef:
 
         self.x = x
         self.y = y
-        self.colition = False
         self.__dict = dictionary
         # The initial sprite will be always the same, so no parameter is needed
         # In Pyxel the image is a tuple with the coordinates of the image in
@@ -81,13 +80,6 @@ class Chef:
             raise ValueError("The y cannot be negative")
         else:
             self.__y = y
-
-    @colition.setter
-    def colition(self,colition:bool):
-        if not isinstance(colition,bool):
-            raise TypeError("The colition attribute has to be a boolean")
-        else:
-            self.__colition = colition
 
     # @dictionary.setter
     # def dictionary(self,dictionary:dict):
