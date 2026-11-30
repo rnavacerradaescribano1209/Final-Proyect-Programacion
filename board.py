@@ -96,6 +96,12 @@ class Board:
         else:
             self.__height = height
 
+    def colition(self):
+        for i in self.data.get("layout"):
+            if (i[1] < self.chef_lower.x <i[1]+self.data["squares"]["width"]) and (i[2] < self.chef_lower.y < i[2]+self.data["squares"]["width"]):
+                self.chef_lower.colition = True
+                
+
     def update(self):
         """ This is the pyxel method that gets executed in every iteration of
         the game (every frame). You need to put here all the code that has to
@@ -103,25 +109,28 @@ class Board:
         program if Q key is pressed and to move the chef horizontally if an 
         arrow key is pressed."""
         # To exit the game
+        
+        self.colition()
+
         if pyxel.btn(pyxel.KEY_Q):
             pyxel.quit()
         # To move the chef
-        if pyxel.btn(pyxel.KEY_LEFT):
+        if pyxel.btn(pyxel.KEY_LEFT) and not self.chef_lower.colition:
             self.chef_lower.move("left")#, self.width, self.height)
-        if pyxel.btn(pyxel.KEY_RIGHT):
+        if pyxel.btn(pyxel.KEY_RIGHT) and not self.chef_lower.colition:
             self.chef_lower.move("right")#, self.width, self.height)
-        if pyxel.btn(pyxel.KEY_UP):
+        if pyxel.btn(pyxel.KEY_UP) and not self.chef_lower.colition:
             self.chef_lower.move("up")#, self.width, self.height)
-        if pyxel.btn(pyxel.KEY_DOWN):
+        if pyxel.btn(pyxel.KEY_DOWN) and not self.chef_lower.colition:
             self.chef_lower.move("down")#, self.width, self.height)
 
-        if pyxel.btn(pyxel.KEY_A):
+        if pyxel.btn(pyxel.KEY_A) and not self.chef_upper.colition:
             self.chef_upper.move("left")#, self.width, self.height)
-        if pyxel.btn(pyxel.KEY_D):
+        if pyxel.btn(pyxel.KEY_D) and not self.chef_upper.colition:
             self.chef_upper.move("right")#, self.width, self.height)
-        if pyxel.btn(pyxel.KEY_W):
+        if pyxel.btn(pyxel.KEY_W) and not self.chef_upper.colition:
             self.chef_upper.move("up")#, self.width, self.height)
-        if pyxel.btn(pyxel.KEY_S):
+        if pyxel.btn(pyxel.KEY_S) and not self.chef_upper.colition:
             self.chef_upper.move("down")#, self.width, self.height)
 
     def draw(self):
