@@ -133,14 +133,15 @@ class Board:
         if pyxel.btn(pyxel.KEY_DOWN):
             self.__move_chef(self.chef_lower,"down")#, self.width, self.height)
 
-        if pyxel.btn(pyxel.KEY_A) and not self.chef_upper.colition:
-            self.chef_upper.move("left")#, self.width, self.height)
-        if pyxel.btn(pyxel.KEY_D) and not self.chef_upper.colition:
-            self.chef_upper.move("right")#, self.width, self.height)
-        if pyxel.btn(pyxel.KEY_W) and not self.chef_upper.colition:
-            self.chef_upper.move("up")#, self.width, self.height)
-        if pyxel.btn(pyxel.KEY_S) and not self.chef_upper.colition:
-            self.chef_upper.move("down")#, self.width, self.height)
+        if pyxel.btn(pyxel.KEY_A):
+            self.__move_chef(self.chef_upper,"left")#, self.width, self.height)
+        if pyxel.btn(pyxel.KEY_D):
+            self.__move_chef(self.chef_upper,"right")#, self.width, self.height)
+        if pyxel.btn(pyxel.KEY_W):
+            self.__move_chef(self.chef_upper,"up")#, self.width, self.height)
+        if pyxel.btn(pyxel.KEY_S):
+            self.__move_chef(self.chef_upper,"down")#, self.width, self.height)
+
 
     def draw(self):
         """This is the pyxel method that gets executed in every iteration of
