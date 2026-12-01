@@ -66,6 +66,12 @@ class Board:
         # at the middle of the board is the top left corner of the chef.
         self.chef_lower = Chef(self.width // 2, self.height // 3 * 2 ,"lower",self.data.get("chef"))
         self.chef_upper = Chef(self.width // 2, self.height // 3 ,"upper",self.data.get("chef"))
+
+        # The timer will be used to count the time in frames. The game will run
+        #  at 30 frames per second, so we can use the timer to count the
+        # seconds. We make it private as we don't expect to use it outside here
+        self.__timer = 0
+
         # In this init we also need to initialize pyxel
         # This instruction is used to initialize pyxel, see API for more
         # parameters
@@ -164,6 +170,9 @@ class Board:
         if pyxel.btn(pyxel.KEY_S):
             self.__move_chef(self.chef_upper,"down")#, self.width, self.height)
 
+        # Every 30 frames we increase the timer by 1, so it counts the seconds
+        if pyxel.frame_count % 30 == 0:
+            self.__timer += 1
 
     def draw(self):
         """This is the pyxel method that gets executed in every iteration of
@@ -205,3 +214,5 @@ class Board:
             pyxel.text(self.chef_lower.x,self.chef_lower.y-8, "ACTION", 7)
         if pyxel.btn(pyxel.KEY_LSHIFT):
             pyxel.text(self.chef_upper.x,self.chef_upper.y-8, "ACTION", 3)
+
+        pyxel.text(self.width - 30, 1, f"Time: {self.__timer}", 7)
