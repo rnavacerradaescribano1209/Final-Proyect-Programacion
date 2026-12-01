@@ -137,6 +137,17 @@ class Board:
         """
         if not self.__blocked(chef, direction):
             chef.move(direction)
+
+    def frames_to_fulltime (self):
+        """
+        This method takes any ammount of seconds and formats it into seconds and minutes
+        """
+        if self.__timer % 60 < 10:
+            s = "0"+str(self.__timer % 60)
+        else:
+            s = str(self.__timer % 60)
+        m = str(self.__timer // 60)
+        return(m,s)
                 
 
     def update(self):
@@ -215,4 +226,5 @@ class Board:
         if pyxel.btn(pyxel.KEY_LSHIFT):
             pyxel.text(self.chef_upper.x,self.chef_upper.y-8, "ACTION", 3)
 
-        pyxel.text(self.width - 30, 1, f"Time: {self.__timer}", 7)
+        pyxel.blt(156,-1,*(1,0,176,32,16),colkey=0)
+        pyxel.text(160, 6, self.frames_to_fulltime()[0]+":"+self.frames_to_fulltime()[1], 0)
