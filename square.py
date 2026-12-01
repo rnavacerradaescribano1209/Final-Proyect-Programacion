@@ -68,7 +68,12 @@ class Square:
     #         self.__dict = dictionary
 
     def overlaps(self, x: int, y: int, w: int, h: int) -> bool:
-        """True if the rectangle (x, y, w, h) overlaps this square"""
+        """
+        True if the rectangle (x, y, w, h) overlaps this square
+        :param x, y: the coordinates for the upper left corner of the cheff that will be coliding
+        :param w, h: the width and height of the chef
+        We check if any of the borders of the chef are inside the Square
+        """
         return (x < self.x + self.__dict["width"] and x + w > self.x and
                 y < self.y + self.__dict["height"] and y + h > self.y)
 

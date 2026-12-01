@@ -32,6 +32,8 @@ class Board:
         """ Method that creates the board.
         :param width: The width of the board
         :param height: The height of the board
+        :param file_name: The name of the file we are importing our constants from
+        The __squares atribute is a list containing the Squares or worktops in the kitchen
         """
 
         with open (file_name, "r") as file:
@@ -41,7 +43,10 @@ class Board:
         self.width = width
         self.height = height
 
-        self.__squares = [Square(*i, self.data["squares"]) for i in self.data["layout"]]
+        # We create an emptylist that we will fill with all of our Square objects
+        self.__squares = []
+        for i in self.data["layout"]:
+            self.__squares.append(Square(*i, self.data["squares"]))
 
         # self.__service_board = Square('service_board',self.data.get("squares"))
 
@@ -100,14 +105,30 @@ class Board:
             self.__height = height
 
     def __blocked(self, chef, direction: str) -> bool:
-        """True if moving the chef one pixel in that direction would overlap any square"""
+        """
+        True if moving the chef one pixel in that direction would overlap any square
+        :param chef: the chef that's moving
+        :param direction: the direction in wich the cheff is moving
+        dx and dy are the direction in wich the chef will be moving according to the direction it's headed
+        nx and ny (short for new x and y) are the expected position of the chef once it has moved one pyxel in the said direction
+        w and h are the parameters needed for ouroverlap method: the width and height of the chef moving
+        We use a for loop to check if this new position would overlap with any square in our kitchen
+        """
         dx, dy = {"left": (-1, 0), "right": (1, 0),
                 "up": (0, -1), "down": (0, 1)}[direction]
         nx, ny = chef.x + dx, chef.y + dy
         w, h = chef.image[3], chef.image[4]
-        return any(sq.overlaps(nx, ny, w, h) for sq in self.__squares)
+        overlaping = False
+        for sq in self.__squares:
+            if sq.overlaps(nx, ny, w, h):
+                overlaping = True
+        return overlaping            
 
     def __move_chef(self, chef, direction: str):
+        """
+        We add a layer to our move method so the cheff can only move in a given direction if it isn't blocked
+        If it isn't blocked, the usual move method plays
+        """
         if not self.__blocked(chef, direction):
             chef.move(direction)
                 
@@ -124,6 +145,7 @@ class Board:
         if pyxel.btn(pyxel.KEY_Q):
             pyxel.quit()
         # To move the chef
+        # We change the previous move method of the chef class by the new __move_chef that takes into account if the chef is coliding with anything
         if pyxel.btn(pyxel.KEY_LEFT):
             self.__move_chef(self.chef_lower,"left")#, self.width, self.height)
         if pyxel.btn(pyxel.KEY_RIGHT):
@@ -163,8 +185,11 @@ class Board:
         #     for s in range(len(self.__squares[r])):
         #         self.__squares[r][s].draw(s * self.data.get("width"), self.data.get("service_board_height") + r*self.data.get("height"))
 
-        for i in self.data.get("layout"):
-            square = Square(*i,self.data.get("squares"))
+        # for i in self.data.get("layout"):
+        #     square = Square(*i,self.data.get("squares"))
+        #     square.draw()
+
+        for square in self.__squares:
             square.draw()
 
         # Drawing the chef. Parameters of pyxel.blt are (x, y, sprite_tuple)
