@@ -71,6 +71,8 @@ class Board:
         #  at 30 frames per second, so we can use the timer to count the
         # seconds. We make it private as we don't expect to use it outside here
         self.__timer = 0
+        
+        self.__wave_time = 180 # Empiezo a hacer testing con los 3 minutos
 
         # In this init we also need to initialize pyxel
         # This instruction is used to initialize pyxel, see API for more
@@ -138,15 +140,15 @@ class Board:
         if not self.__blocked(chef, direction):
             chef.move(direction)
 
-    def frames_to_fulltime (self):
+    def frames_to_fulltime (self, seconds:int):
         """
         This method takes any ammount of seconds and formats it into seconds and minutes
         """
-        if self.__timer % 60 < 10:
-            s = "0"+str(self.__timer % 60)
+        if seconds % 60 < 10:
+            s = "0"+str(seconds % 60)
         else:
-            s = str(self.__timer % 60)
-        m = str(self.__timer // 60)
+            s = str(seconds % 60)
+        m = str(seconds // 60)
         return(m,s)
                 
 
@@ -227,4 +229,4 @@ class Board:
             pyxel.text(self.chef_upper.x,self.chef_upper.y-8, "ACTION", 3)
 
         pyxel.blt(156,-1,*(1,0,176,32,16),colkey=0)
-        pyxel.text(160, 6, self.frames_to_fulltime()[0]+":"+self.frames_to_fulltime()[1], 0)
+        pyxel.text(160, 6, self.frames_to_fulltime(self.__wave_time-self.__timer)[0]+":"+self.frames_to_fulltime(self.__wave_time-self.__timer)[1], 0)
