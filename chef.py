@@ -47,6 +47,10 @@ class Chef:
     def y(self) -> int:
         return self.__y
 
+    @ property
+    def colition(self) -> bool:
+        return self.__colition
+    
     # @property
     # def dictionary(self) -> int:
     #     return self.__dict
