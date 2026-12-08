@@ -1,6 +1,6 @@
 """
 Author: Programming professors. PLG. UC3M
-Since: 2026-11-03
+Since: 2026-11-0
 Version: 1.0
 
 This is the main file of the project. It will create a Board object, that in

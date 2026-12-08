@@ -230,3 +230,8 @@ class Board:
 
         pyxel.blt(156,-1,*(1,0,176,32,16),colkey=0)
         pyxel.text(160, 6, self.frames_to_fulltime(self.__wave_time-self.__timer)[0]+":"+self.frames_to_fulltime(self.__wave_time-self.__timer)[1], 0)
+
+        #Just testing the positions for the tickets
+        # pyxel.blt(15,5,*(1,0,192,24,24),colkey=0)
+        # pyxel.blt(50,5,*(1,0,192,24,24),colkey=0)
+        # pyxel.blt(85,5,*(1,0,192,24,24),colkey=0)

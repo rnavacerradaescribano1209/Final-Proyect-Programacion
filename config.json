@@ -67,5 +67,11 @@
         ["worktop",48,32],["worktop",80,32],["worktop",112,32],["worktop",128,32],["worktop",144,32],["worktop",160,32],
         ["worktop",16,96],["worktop",48,96],["worktop",112,96],["worktop",160,96],
         ["worktop",32,160],["worktop",48,160],["worktop",64,160],["worktop",96,160],["worktop",160,160],["worktop",176,160]
-    ]
+    ],
+
+    "ticket":{
+        "dishes":["gazpacho","omelette","broken eggs with chorizo"],
+        "base":[1,0,192,24,24],
+        "positions":[[15,5],[50,5],[85,5]]
+    }
 }

@@ -4,7 +4,7 @@ import json
 class Chef:
     """ A first version of the Chef class for the final project. It just
     contains properties and setters. It may or not have a dish """
-    def __init__(self, x: int, y: int, position:str,dictionary:dict):
+    def __init__(self, x: int, y: int, position:str,data:dict):
         """ Init method of the class
         :param x: the x of the chef
         :param y: the y of the chef
@@ -12,7 +12,7 @@ class Chef:
 
         self.x = x
         self.y = y
-        self.__dict = dictionary
+        self.__data = data
         # The initial sprite will be always the same, so no parameter is needed
         # In Pyxel the image is a tuple with the coordinates of the image in
         # the image bank.
@@ -52,8 +52,8 @@ class Chef:
         return self.__colition
     
     # @property
-    # def dictionary(self) -> int:
-    #     return self.__dict
+    # def data(self) -> int:
+    #     return self.__data
 
     # @property
     # def image(self) -> tuple:
@@ -81,12 +81,12 @@ class Chef:
         else:
             self.__y = y
 
-    # @dictionary.setter
-    # def dictionary(self,dictionary:dict):
-    #     if not isinstance(dictionary,dict):
+    # @data.setter
+    # def data(self,data:dict):
+    #     if not isinstance(data,dict):
     #         raise TypeError("Chef must recieve a dictionary")
     #     else:
-    #         self.__dict = dictionary
+    #         self.__data = dictionary
 
     # @image.setter
     # def image(self, image: tuple):
@@ -122,7 +122,7 @@ class Chef:
         #     raise ValueError("The board_x_size must be a positive integer")
         # elif board_y_size < 1:
         #     raise ValueError("The board_y_size must be a positive integer")
-        elif direction.lower() not in self.__dict["directions"]:
+        elif direction.lower() not in self.__data["directions"]:
             raise ValueError("The direction must be 'left' or 'right'")
         # We convert the direction to lower case to avoid problems with upper
         # case letters
@@ -131,19 +131,19 @@ class Chef:
         # sprite. We can move the chef to the right if the rightmost
         # x-coordinate of the chef is less than the board size. It will be
         # the x-coordinate of the chef plus the width of the sprite. The
-        if direction == "right" and self.x + self.image[3] < self.__dict.get("board_width"):
+        if direction == "right" and self.x + self.image[3] < self.__data.get("board_width"):
             self.x += 1
-            self.image = self.__dict[self.__position][0]
+            self.image = self.__data[self.__position][0]
         # We can move the chef to the left if its x-coordinate is > 0
         elif direction == "left" and self.x > 0:
             self.x -= 1
-            self.image = self.__dict[self.__position][1]
-        elif direction == "up" and self.y > self.__dict.get("service_board_height"):
+            self.image = self.__data[self.__position][1]
+        elif direction == "up" and self.y > self.__data.get("service_board_height"):
             self.y -= 1
-            self.image = self.__dict[self.__position][2]
-        elif direction == "down" and self.y + self.image[4] < self.__dict.get("board_height"):
+            self.image = self.__data[self.__position][2]
+        elif direction == "down" and self.y + self.image[4] < self.__data.get("board_height"):
             self.y += 1
-            self.image = self.__dict[self.__position][3]
+            self.image = self.__data[self.__position][3]
         
     def act(self):
         '''This method changes the state of the acting attribute'''
