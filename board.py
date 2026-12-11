@@ -2,8 +2,13 @@
 import pyxel
 # Importing the Chef class to be able to use it in the Board class
 from chef import Chef
-from ingredients import Ingredient
 from square import Square
+from bin import Bin
+from cutting_board import CuttingBoard
+from dish_dispenser import DishDispenser
+from ingredient_dispenser import IngredientDispenser
+from sink import Sink
+from station import Station
 
 import json
 
@@ -37,7 +42,7 @@ class Board:
         """
 
         with open (file_name, "r") as file:
-            self.data = json.load(file)
+            self.__data = json.load(file)
 
         # Setting the attributes
         self.width = width
@@ -45,8 +50,8 @@ class Board:
 
         # We create an emptylist that we will fill with all of our Square objects
         self.__squares = []
-        for i in self.data["layout"]:
-            self.__squares.append(Square(*i, self.data))
+        for i in self.__data["layout"]:
+            self.__squares.append(self.__create_square(*i))
 
         # self.__service_board = Square('service_board',self.data.get("squares"))
 
@@ -64,8 +69,8 @@ class Board:
         # The board will contain a Chef in the middle of it, so one of
         # the attributes of the board will be a Chef object. Note that what is
         # at the middle of the board is the top left corner of the chef.
-        self.chef_lower = Chef(self.width // 2, self.height // 3 * 2 ,"lower",self.data.get("chef"))
-        self.chef_upper = Chef(self.width // 2, self.height // 3 ,"upper",self.data.get("chef"))
+        self.chef_lower = Chef(self.width // 2, self.height // 3 * 2 ,"lower",self.__data.get("chef"))
+        self.chef_upper = Chef(self.width // 2, self.height // 3 ,"upper",self.__data.get("chef"))
 
         # The timer will be used to count the time in frames. The game will run
         #  at 30 frames per second, so we can use the timer to count the
@@ -111,6 +116,26 @@ class Board:
             raise ValueError("The height must be a positive integer")
         else:
             self.__height = height
+
+    def __create_square(self, name:str, x:int, y:int) -> Square:
+        '''This is the private method which tells the program which type is the square
+        :param name: the name of the square
+        :param x: the x coord of the square
+        :param y: the y coord of the square
+        :return: the type of square'''
+        if name == 'bin':
+            result = Bin(x,y,self.__data)
+        elif name == 'sink':
+            result = Sink(x,y,self.__data)
+        elif name == 'cutting_board':
+            result = CuttingBoard(x,y,self.__data)
+        elif name == 'plates':
+            result = DishDispenser(x,y,self.__data)
+        elif name[:-4] == '_box':
+            result = IngredientDispenser(x,y,self.__data,name[-4:])
+        else:
+            result = Square(name,x,y,self.__data)
+        return result
 
     def __blocked(self, chef, direction: str) -> bool:
         """
