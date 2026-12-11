@@ -161,7 +161,9 @@ class Board:
         """
         We add a layer to our move method so the cheff can only move in a given direction if it isn't blocked
         If it isn't blocked, the usual move method plays
+        The chef always turns towards the pointed direction, even if he can't move forward
         """
+        chef.direction = direction
         if not self.__blocked(chef, direction):
             chef.move(direction)
 

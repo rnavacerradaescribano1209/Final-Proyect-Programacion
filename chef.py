@@ -1,5 +1,6 @@
-import random
-import json
+# import random
+# import json
+from dish import Dish
 
 class Chef:
     """ A first version of the Chef class for the final project. It just
@@ -20,24 +21,27 @@ class Chef:
         # vertical_size)
         # It would be a good idea to make the sprite read-only, we will see how
         # to do it in next lectures
-        value = random.randint(0, 1)
-        if value == 1:
-            self.has_dish = True
-        else:
-            self.has_dish = False
+        # value = random.randint(0, 1)
+        # if value == 1:
+        #     self.has_dish = True
+        # else:
+        #     self.has_dish = False
 
         if not isinstance (position,str):
             raise TypeError("The position must be an string")
         elif position.lower() not in ["upper","lower"]:
             raise ValueError ("The position has to be either upper or lower")
         else:
-            self.__position = position
+            self.__position = position.lower()
 
-        if position=="upper":
-            self.image = (0,0,0,16,16)
+        # if position=="upper":
+        #     self.image = (0,0,0,16,16)
 
-        elif position == "lower":
-            self.image = (0,0,16,16,16)
+        # elif position == "lower":
+        #     self.image = (0,0,16,16,16)
+
+        self.__dish = None
+        self.__direction = 'down'
 
     @property
     def x(self) -> int:
@@ -47,9 +51,24 @@ class Chef:
     def y(self) -> int:
         return self.__y
 
-    @ property
-    def colition(self) -> bool:
-        return self.__colition
+    # @ property
+    # def colition(self) -> bool:
+    #     return self.__colition
+
+    @property
+    def dish(self) -> Dish|None:
+        return self.__dish
+
+    @property
+    def direction(self) -> str:
+        return self.__direction
+
+    @property
+    def image(self) -> tuple:
+        '''The image of the chef depending on where he's looking and his zone'''
+        return tuple(self.__data[self.__position][self.__direction])
+
+
     
     # @property
     # def data(self) -> int:
@@ -59,9 +78,9 @@ class Chef:
     # def image(self) -> tuple:
     #     return self.__image
 
-    @property
-    def has_dish(self) -> bool:
-        return self.__has_dish
+    # @property
+    # def has_dish(self) -> bool:
+    #     return self.__has_dish
 
     @x.setter
     def x(self, x: int):
@@ -81,6 +100,22 @@ class Chef:
         else:
             self.__y = y
 
+    @dish.setter
+    def dish(self, value: (Dish|None)):
+        if not isinstance(value, Dish|None):
+            raise TypeError("The dish must be either a Dish object, or None")
+        else:
+            self.__dish = value
+
+    @direction.setter
+    def direction(self, value: str):
+        if not isinstance(value, str):
+            raise TypeError("The direction must be a str")
+        elif value not in self.__data["directions"]:
+            raise ValueError(f"The direction must be in {list(self.__data['directions'])}")
+        else:
+            self.__direction = value
+
     # @data.setter
     # def data(self,data:dict):
     #     if not isinstance(data,dict):
@@ -97,12 +132,12 @@ class Chef:
     #     else:
     #         self.__image = image
 
-    @has_dish.setter
-    def has_dish(self, dish: bool):
-        if not isinstance(dish, bool):
-            raise TypeError("The has_dish attribute must be bool")
-        else:
-            self.__has_dish = dish
+    # @has_dish.setter
+    # def has_dish(self, dish: bool):
+    #     if not isinstance(dish, bool):
+    #         raise TypeError("The has_dish attribute must be bool")
+    #     else:
+    #         self.__has_dish = dish
 
     def move(self, direction: str): #, board_x_size: int, board_y_size:int):
         """
@@ -123,7 +158,7 @@ class Chef:
         # elif board_y_size < 1:
         #     raise ValueError("The board_y_size must be a positive integer")
         elif direction.lower() not in self.__data["directions"]:
-            raise ValueError("The direction must be 'left' or 'right'")
+            raise ValueError(f"The direction must be in {self.__data['directions']}")
         # We convert the direction to lower case to avoid problems with upper
         # case letters
         direction = direction.lower()
@@ -133,21 +168,43 @@ class Chef:
         # the x-coordinate of the chef plus the width of the sprite. The
         if direction == "right" and self.x + self.image[3] < self.__data.get("board_width"):
             self.x += 1
-            self.image = self.__data[self.__position][0]
+            # self.image = self.__data[self.__position][0]
         # We can move the chef to the left if its x-coordinate is > 0
         elif direction == "left" and self.x > 0:
             self.x -= 1
-            self.image = self.__data[self.__position][1]
+            # self.image = self.__data[self.__position][1]
         elif direction == "up" and self.y > self.__data.get("service_board_height"):
             self.y -= 1
-            self.image = self.__data[self.__position][2]
+            # self.image = self.__data[self.__position][2]
         elif direction == "down" and self.y + self.image[4] < self.__data.get("board_height"):
             self.y += 1
-            self.image = self.__data[self.__position][3]
+            # self.image = self.__data[self.__position][3]
         
-    def act(self):
-        '''This method changes the state of the acting attribute'''
-        self.acting = not self.acting
+    # def act(self):
+    #     '''This method changes the state of the acting attribute'''
+    #     self.acting = not self.acting
+
+    def facing_square(self) -> tuple:
+        '''Calculates which are the coords of the square the chef is looking at
+        :return: a tuple (x,y) with the coords of the square (left-upper corner)'''
+        tile = self.__data["tile_size"]
+        #Calculating the center of the chef because it's the best approx of the square he's in
+        center_x = self.x + self.image[3]//2
+        center_y = self.y + self.image[4]//2
+        if self.direction == 'up':
+            center_y -= tile
+        elif self.direction == 'down':
+            center_y += tile
+        elif self.direction == 'right':
+            center_x += tile
+        elif self.direction == 'left': 
+            center_x -= tile
+
+        square_x = (center_x//tile)*tile
+        square_y = (center_y//tile)*tile
+
+        return (square_x, square_y)
+
 
     # def __str__(self)-> str:
     #     if self.has_dish:
