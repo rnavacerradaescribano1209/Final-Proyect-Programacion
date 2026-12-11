@@ -10,12 +10,12 @@ class Bin(Station):
         :param dictionary: used to access the json constants'''
         super().__init__(x,y,dictionary)
 
-    def chef_acts(self, dish: Dish) -> (Dish | None):
+    def chef_acts(self, dish: Dish | None) -> (Dish | None):
         '''This inherited method is used to empty the dish when the chef acts on the bin
-        :param dish: the dish the chef holds
-        :return: an empty dish'''
+        :param dish: the dish the chef holds, or None if he doesn't hold anything
+        :return: an empty dish, or None if the chef wasn't holding a dish'''
         if not isinstance(dish, Dish|None):
             raise TypeError("The bin can only empty a dish.")
-        else:
+        elif isinstance(dish, Dish):
             dish.empty()
         return dish

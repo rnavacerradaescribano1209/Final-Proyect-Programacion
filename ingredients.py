@@ -19,10 +19,10 @@ class Ingredient:
         else:
              self.__name = name.lower()
         # A new ingredient is always whole
-        self.chopped = False
-        self.triturated = False
+        self.__chopped = False
+        self.__triturated = False
         # A new ingredient is always raw
-        self.raw = True
+        self.__raw = True
 
     @property
     def chopped(self) -> bool:
@@ -65,7 +65,7 @@ class Ingredient:
             raise TypeError("Chopped must be a bool")
         elif value and not self.can_be_chopped():
             raise ValueError(f"{self.name} cannot be chopped. Only these {list(self.__chopped_ing)}")
-        elif self.triturated:
+        elif value and self.triturated:
             raise ValueError("A triturated ingredient cannot be chopped.")
         else:
             self.__chopped = value
@@ -75,7 +75,7 @@ class Ingredient:
         '''This makes sure triturated is a boolean'''
         if not isinstance(value,bool):
             raise TypeError("Triturated must be a bool")
-        elif self.chopped:
+        elif value and self.chopped:
             raise ValueError("A chopped ingredient cannot be triturated.")
         # In this case we do not need the method can be triturated since all raw ingredients can be triturated
         else:
@@ -86,9 +86,10 @@ class Ingredient:
         '''This makes sure raw is a boolean'''
         if not isinstance(value,bool):
             raise TypeError("raw must be a bool")
-        elif value and (self.chopped or self.triturated):
-            raise ValueError("A chopped or triturated ingredient is not raw.")
-        # Same, we don't need the elif since all of them are raw.
+        elif value and not self.raw:
+            raise ValueError("A cooked ingredient cannot be raw again.")
+        # To be raw/cooked and chopped/whole/triturated are independent. Only rule is that a cooked ingredient cannot 
+        # return to a raw state.
         else:
             self.__raw = value
 
