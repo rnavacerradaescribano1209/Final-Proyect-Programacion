@@ -12,7 +12,7 @@ class IngredientDispenser(Station):
         :param y: the y coord of the ingredient dispensers
         :param dictionary: used to access the json constants
         :param content: the content (ingredient) which is dispensed'''
-        super().__init__(x,y, dictionary)
+        super().__init__(content + '_box',x,y, dictionary)
         self.content = content
 
     @property
@@ -28,7 +28,7 @@ class IngredientDispenser(Station):
         elif value.lower() not in self.dictionary['conts']:
             raise ValueError(f"The content must be one of these: {list(self.dictionary['conts'])}")
         else:
-            self.__content = value
+            self.__content = value.lower()
 
     def chef_acts(self, dish: Dish|None) -> (Dish|None):
         '''This is the method which was inherited which will be invoked when we act on the ingredient dispensers.

@@ -10,7 +10,7 @@ class CuttingBoard(Station):
         :param x: the x coord of the cutting board
         :param y: the y coord of the cutting board
         :param dictionary: used to access the json constants'''
-        super().__init__(x,y, dictionary)
+        super().__init__('cutting_board',x,y, dictionary)
         self.__board_ingredients = []
 
     def chef_acts(self, dish: Dish|None) -> (Dish | None):

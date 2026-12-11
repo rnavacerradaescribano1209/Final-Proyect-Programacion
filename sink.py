@@ -8,7 +8,7 @@ class Sink(Station):
         :param x: the x coord of the sink
         :param y: the y coord of the sink
         :param dictionary: used to access the json constants'''
-        super().__init__(x,y,dictionary)
+        super().__init__('sink',x,y,dictionary)
 
     def chef_acts(self, dish: (Dish|None)) -> Dish|None:
         '''This is the inherited method which will be invoked when the chef uses the sink

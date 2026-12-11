@@ -8,7 +8,7 @@ class Bin(Station):
         :param x: the x coord of the bin
         :param y: the y coord of the bin
         :param dictionary: used to access the json constants'''
-        super().__init__(x,y,dictionary)
+        super().__init__('bin',x,y,dictionary)
 
     def chef_acts(self, dish: Dish | None) -> (Dish | None):
         '''This inherited method is used to empty the dish when the chef acts on the bin

@@ -10,7 +10,7 @@ class DishDispenser(Station):
         :param x: the x coord of the dish dispenser
         :param y: the y coord of the dish dispenser
         :param dictionary: used to access the json constants'''
-        super().__init__(x,y, dictionary)
+        super().__init__('plates',x,y, dictionary)
         # This is a control variable to know how many dishes were dispensed
         self.__dispensed = 0
 
