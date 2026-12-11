@@ -20,8 +20,8 @@ class Square:
 
         if not isinstance(value, str):
             raise TypeError("The value of square must be a string.")
-        elif value.lower() not in self.__dict["images"]:
-            raise ValueError("The value must be " + str(tuple(self.__dict["images"])))
+        elif value.lower() not in self.__dict['squares']["images"]:
+            raise ValueError("The value must be " + str(tuple(self.__dict['squares']["images"])))
         else:
             self.__value = value.lower()
 
@@ -50,7 +50,7 @@ class Square:
         '''We use this setter to control the values of x'''
         if not isinstance(value,int):
             raise TypeError("The x coord must be an int.")
-        elif value<0 or (value+self.__dict['width'])>self.__dict['board_width']:
+        elif value<0 or (value+self.__dict['squares']['width'])>self.__dict['squares']['board_width']:
             raise ValueError("The x coordinate must be within the board limits.")
         else:
             self.__x = value
@@ -60,7 +60,7 @@ class Square:
         '''We use this setter to control the values of y'''
         if not isinstance(value,int):
             raise TypeError("The y coord must be an int.")
-        elif value<self.__dict['service_board_height'] or (value+self.__dict['height'])>self.__dict['board_height']:
+        elif value<self.__dict['squares']['service_board_height'] or (value+self.__dict['squares']['height'])>self.__dict['squares']['board_height']:
             # The height cannot be smaller than the service board height 
             raise ValueError("The y coordinate must be within the board limits.")
         else:
@@ -86,8 +86,8 @@ class Square:
         :param w, h: the width and height of the chef
         We check if any of the borders of the chef are inside the Square
         """
-        return (x < self.x + self.__dict["width"] and x + w > self.x and
-                y < self.y + self.__dict["height"] and y + h > self.y)
+        return (x < self.x + self.__dict['squares']["width"] and x + w > self.x and
+                y < self.y + self.__dict['squares']["height"] and y + h > self.y)
 
     def __str__(self) -> str:
         '''We invoke this method in order to make sure we are working with the right square, 
@@ -116,7 +116,7 @@ class Square:
         '''This is the pyxel method that draws the square.
         In this case, we are drawing the squares.'''
         # Unpacking the tuple
-        # bank, u, v, width, height = self.__dict["images"][self.value]
+        # bank, u, v, width, height = self.__dict['squares']["images"][self.value]
         # pyxel.blt(x, y, bank, u, v, width, height)
-        bank, u, v, width, height = self.__dict["images"][self.value]
+        bank, u, v, width, height = self.__dict['squares']["images"][self.value]
         pyxel.blt(self.x, self.y, bank, u, v, width, height)

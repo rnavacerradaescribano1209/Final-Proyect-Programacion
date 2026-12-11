@@ -46,7 +46,7 @@ class Board:
         # We create an emptylist that we will fill with all of our Square objects
         self.__squares = []
         for i in self.data["layout"]:
-            self.__squares.append(Square(*i, self.data["squares"]))
+            self.__squares.append(Square(*i, self.data))
 
         # self.__service_board = Square('service_board',self.data.get("squares"))
 
