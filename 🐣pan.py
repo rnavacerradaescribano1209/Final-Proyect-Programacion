@@ -10,12 +10,12 @@ class Pan(Station):
     def __init__(self, x:int, y:int, data:dict):
         """
         This is the init method of the Worktop subclass.
-        :param x: the x coordinates of the worktop
-        :param y: the y coordinates of the worktop
+        :param x: the x coordinates of the pan
+        :param y: the y coordinates of the pan
         :param __content: the ingredients being fried
         :param dictionary: used to access the json constant [🍐 REMOVE IF NECESARY]
         """ 
-        super().__init__("worktop", x, y, data)
+        super().__init__("pan", x, y, data)
         # The pan always starts empty
         self.__content = None
         self.__data = data

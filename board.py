@@ -9,6 +9,7 @@ from dish_dispenser import DishDispenser
 from ingredient_dispenser import IngredientDispenser
 from sink import Sink
 from station import Station
+from worktop import Worktop
 
 import json
 
@@ -39,7 +40,7 @@ class Board:
         The __squares atribute is a list containing the Squares or worktops in the kitchen
         """
 
-        with open (file_name, "r") as file:
+        with open (file_name, "r", encoding="utf-8") as file: #El encoding es para que no de error por la pera de las narices, luego se quita si eso
             self.__data = json.load(file)
 
         # Setting the attributes
@@ -136,6 +137,8 @@ class Board:
             result = DishDispenser(x,y,self.__data)
         elif name[-4:] == '_box':
             result = IngredientDispenser(x,y,self.__data,name[:-4])
+        elif name == 'worktop':
+            result = Worktop(x,y,self.__data["worktop"])
         else:
             result = Square(name,x,y,self.__data)
         return result

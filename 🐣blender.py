@@ -10,12 +10,12 @@ class Blender(Station):
     def __init__(self, x:int, y:int, data:dict):
         """
         This is the init method of the Blender subclass.
-        :param x: the x coordinates of the worktop
-        :param y: the y coordinates of the worktop
+        :param x: the x coordinates of the blender
+        :param y: the y coordinates of the blender
         :param __content: the ingredients being blended
         :param dictionary: used to access the json constant [🍐 REMOVE IF NECESARY]
         """ 
-        super().__init__("worktop", x, y, data)
+        super().__init__("blender", x, y, data)
         # The blender always starts empty
         self.__content = None
         self.__data = data
