@@ -111,7 +111,6 @@
     ],
 
     "ticket":{
-        "dishes":["gazpacho","omelette","broken eggs with chorizo"],
         "base":[1,0,192,24,24],
         "positions":[[15,5],[50,5],[85,5]]
     },

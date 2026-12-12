@@ -231,7 +231,10 @@ class Board:
                     self.__chef_action(self.chef_lower)
 
         # Every 30 frames we increase the timer by 1, so it counts the seconds
-        if pyxel.frame_count % self.__data["game"]["fps"] == 0:
+        # We skip second 0 so that the timer doesn't pass to 2:59 right away
+        # And we stop counting when the service time (180 seconds for each round) is over
+        if (pyxel.frame_count > 0 and pyxel.frame_count % self.__data["game"]["fps"] == 0
+                and self.__timer < self.__wave_time):
             self.__timer += 1
 
     def draw(self):
