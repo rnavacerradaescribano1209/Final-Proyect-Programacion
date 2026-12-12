@@ -166,5 +166,10 @@
             "time_limit": 60,
             "penalty":6
         }
-    ]
+    ],
+    "🍐 COMMENT":"Creo estos cuatro diccionarios por si llegase a tener que meter alguna constante. Si no hace falta los elimino al final junto con este comentario",
+    "worktop":{},
+    "blender":{},
+    "pan":{},
+    "server":{}
 }

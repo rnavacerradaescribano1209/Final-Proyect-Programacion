@@ -51,7 +51,9 @@ class Service:
 
     def update(self):
         '''This method is called in every frame'''
-        self.__frames += 1
+        # We stop counting when the time is over, so time_left never goes below 0
+        if not self.is_over:
+            self.__frames += 1
 
         # CREATION OF NEW ORDERS AND COUNTDOWN
 
