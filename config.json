@@ -91,7 +91,12 @@
                 "left":[0,16,0,16,16],
                 "up":[0,32,0,16,16],
                 "down":[0,48,0,16,16]},
-        "tile_size": 16
+        "tile_size": 16,
+        "dish_displacement": { 
+            "down":[0,6],
+            "up": [0,-6],
+            "right": [6,2],
+            "left": [-6,2] }
     },
     
     "layout":[

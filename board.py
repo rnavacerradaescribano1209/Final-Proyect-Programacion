@@ -51,6 +51,13 @@ class Board:
         for i in self.__data["layout"]:
             self.__squares.append(self.__create_square(*i))
 
+        # We create a dictionary to find quickly which station the chef is facing
+        # If the square is not a station it doesn't do anything
+        self.__stations = {}
+        for square in self.__squares:
+            if isinstance(square, Station):
+                self.__stations[(square.x, square.y)] = square
+
         # self.__service_board = Square('service_board',self.data.get("squares"))
 
         # Building a Square object for every name in the layout.
@@ -163,6 +170,17 @@ class Board:
         if not self.__blocked(chef, direction):
             chef.move(direction)
 
+    def __chef_action(self, chef: Chef):
+        '''This is the private method called when we press the action key
+        It finds the station the chef is facing and acts on it.
+        :param chef: the chef that acted'''
+        coords = chef.facing_square()
+        # If the chef wasn't facing a station, it does nothing
+        if coords in self.__stations:
+            station = self.__stations[coords]
+        # The station does what it is supposed to depending on its typeç
+            chef.dish = station.chef_acts(chef.dish)
+
     def frames_to_fulltime (self, seconds:int):
         """
         This method takes any ammount of seconds and formats it into seconds and minutes
@@ -206,6 +224,12 @@ class Board:
         if pyxel.btn(pyxel.KEY_S):
             self.__move_chef(self.chef_upper,"down")#, self.width, self.height)
 
+        # Action keys
+        if pyxel.btnp(pyxel.KEY_LSHIFT):
+            self.__chef_action(self.chef_upper)
+        if pyxel.btnp(pyxel.KEY_RSHIFT):
+                    self.__chef_action(self.chef_lower)
+
         # Every 30 frames we increase the timer by 1, so it counts the seconds
         if pyxel.frame_count % self.__data["game"]["fps"] == 0:
             self.__timer += 1
@@ -237,19 +261,27 @@ class Board:
         for square in self.__squares:
             square.draw()
 
+        # Drawing the dish
+        # We displace the dish a little so it won't be on the chef's face
+        for chef in (self.chef_lower, self.chef_upper):
+            if chef.dish is not None:
+                dis_x, dis_y = self.__data["chef"]["dish_displacement"][chef.direction]
+                chef.dish.draw(chef.x + dis_x, chef.y + dis_y)
+
         # Drawing the chef. Parameters of pyxel.blt are (x, y, sprite_tuple)
         # The * is used to unpack the sprite tuple
         pyxel.blt(self.chef_lower.x, self.chef_lower.y, *self.chef_lower.image,colkey=self.__data["transparent_color"])
         pyxel.blt(self.chef_upper.x, self.chef_upper.y, *self.chef_upper.image,colkey=self.__data["transparent_color"])
+
         # A text to show the position of the chef, parameters of
         # pyxel.text are (x, y, text, color)
         # pyxel.text(10, 10, f"({self.chef_lower.x}, {self.chef_lower.y})", 7)
         # pyxel.text(10, 20, f"({self.chef_upper.x}, {self.chef_upper.y})", 3)
 
-        if pyxel.btn(pyxel.KEY_RSHIFT):
-            pyxel.text(self.chef_lower.x,self.chef_lower.y-8, "ACTION", 7)
-        if pyxel.btn(pyxel.KEY_LSHIFT):
-            pyxel.text(self.chef_upper.x,self.chef_upper.y-8, "ACTION", 3)
+        # if pyxel.btn(pyxel.KEY_RSHIFT):
+        #     pyxel.text(self.chef_lower.x,self.chef_lower.y-8, "ACTION", 7)
+        # if pyxel.btn(pyxel.KEY_LSHIFT):
+        #     pyxel.text(self.chef_upper.x,self.chef_upper.y-8, "ACTION", 3)
 
         pyxel.blt(*self.__data["interface"]["timer"]["position"],*self.__data["interface"]["timer"]["image"],colkey=self.__data["transparent_color"])
         pyxel.text(*self.__data["interface"]["timer"]["text_pos"], self.frames_to_fulltime(self.__wave_time-self.__timer)[0]+":"+self.frames_to_fulltime(self.__wave_time-self.__timer)[1], self.__data["interface"]["timer"]["text_colour"])
