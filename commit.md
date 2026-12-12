@@ -1,0 +1,122 @@
+# Commit history
+
+Summary of all 115 commits on the `main` branch, captured on 2026-12-12.
+Date range: 2026-11-07 to 2026-12-11. Commit links open the full GitHub commit details.
+
+## Commits (newest first)
+
+- 2026-12-11 — [a9728eb](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/a9728ebba79b9e1c6b242a6ba82ff5ac7048e29a) — sarasbmad: mi parte del apartado 2
+- 2026-12-11 — [136b116](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/136b1169623ffd5ff027af1eff572a1b22353d53) — sarasbmad: dish
+- 2026-12-11 — [209e8c5](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/209e8c57b801f0bb9adc1c5e4e63456e3272ee96) — sarasbmad: voy poquito a poquito vale so sorry por tantos
+- 2026-12-11 — [f2a6fbd](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/f2a6fbd8ee77638a0c2bd648b7461db81084c610) — sarasbmad: ya funciona continuo
+- 2026-12-11 — [4e1193e](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/4e1193e282cd596d13004fb504b1837b4ae085ba) — sarasbmad: no funciona nada pero dame un sec
+- 2026-12-11 — [f6955fa](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/f6955fa006824b3c5ec58c42d5395fb9b0da6554) — sarasbmad: mi parte del apartado 1
+- 2026-12-08 — [b4d072e](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/b4d072e1105442875145614cce1d65485148d1fa) — Rodri: Algo he hecho
+- 2026-12-02 — [cb1bb88](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/cb1bb88bb665cc950f49517b80dab8ac69c8478f) — sarasbmad: .
+- 2026-12-01 — [44aa4c7](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/44aa4c720a8749ebd88feb5980bf6e727e035379) — sarasbmad: Merge branch 'main' of https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion
+- 2026-12-01 — [8960fad](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/8960fadf02d1bbaf50e3bf458edfe30059576399) — sarasbmad: .
+- 2026-12-01 — [5d71e8c](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/5d71e8c2651a4eb1f15580a06162d09e5c8ab01e) — Rodri: He empezado a hacer testing para que el timer vaya para atrás.
+- 2026-12-01 — [6b5b200](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/6b5b20074ae43d926492d594e138134b04d72377) — Rodri: Hay temporizador y es la leche
+- 2026-12-01 — [782cf53](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/782cf534e9f4ac1dfd5123d0f2e7ead1879d5305) — Rodri: Génesis 1:3-5
+- 2026-12-01 — [d4df7b8](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/d4df7b8a76fbae2c61674fd01dc1ee249fa9b1c8) — Rodri: He comentado todos los cambios hechos anteriormente para que se entienda todo
+- 2026-11-30 — [ff48a9a](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/ff48a9a253aa1eedf36351ed551bb199ef75a1da) — Rodri: Ya hay colisiones (God bless Anthropic)
+- 2026-11-30 — [8c996bc](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/8c996bc5147de3e1fb71217c55a737f78e709f25) — Rodri: En el de abajo, funciona ft.Claude
+- 2026-11-30 — [0c15d24](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/0c15d2434aa7f9bb762fdf29bc932beb491f19f7) — Rodri: hay colisiones
+- 2026-11-26 — [4a6ecdc](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/4a6ecdc743d37a05c7c85c9560d1fe5d38b9623f) — sarasbmad: faltan los sprites de ing cocinados y triturados
+- 2026-11-26 — [2be7eb8](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/2be7eb82b72df4aeb4f6cc10f78f4b55a1b01bb7) — sarasbmad: Merge branch 'main' of https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion
+- 2026-11-26 — [d3b0c8d](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/d3b0c8d5a6d1bff0ea89547307aa6f61d6b625b9) — sarasbmad: ahora hay raw y triturated
+- 2026-11-25 — [5576911](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/5576911baaebc6ef450e7de8cfa49fd823559b40) — Rodri: He toqueteado absolutamente todo y lo he dejado peor que antes
+- 2026-11-25 — [00aba9c](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/00aba9cc8fe03d56c1f90b7ecca6885b4cf310ec) — sarasbmad: .
+- 2026-11-24 — [e768e3a](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/e768e3aa9a8a2078c6990ef581ac73f8536d63c5) — sarasbmad: retoques
+- 2026-11-24 — [a2f24c6](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/a2f24c623c69b29bd49c9303ca302ffa1be3a30a) — sarasbmad: cortar (las venas)
+- 2026-11-23 — [f059f0a](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/f059f0aca3694efc19933f7a68963c73aa3adc39) — sarasbmad: metodo heredado para cuando el chef pulse la tecla
+- 2026-11-23 — [9a4aba4](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/9a4aba4a3633c9bec292dac053473576c8625fc6) — sarasbmad: he cambiado la clase dispenser por una general
+- 2026-11-22 — [d806c4d](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/d806c4df042c66d6ff6fdd2c0d54826fc53d15d2) — sarasbmad: fallitos mybat
+- 2026-11-22 — [c5b1cb0](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/c5b1cb04731579272a13cb39885ca513caf42c8d) — sarasbmad: cambios esq me aburro pila
+- 2026-11-21 — [2926cee](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/2926cee5c0fc8b50c440cc34b174b1c65e2b955d) — sarasbmad: el huerto !!!
+- 2026-11-21 — [3016bf3](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/3016bf319612f1066257ee0ca3dc70bf5a0d2d2c) — sarasbmad: ya tenemos platos equipo
+- 2026-11-21 — [67efc86](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/67efc8605e2a5216f5a7e0bac7021792910ebdde) — sarasbmad: mas platso
+- 2026-11-21 — [2fc73ac](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/2fc73ace424484b5f288fcea05e928e148882c49) — sarasbmad: cambie algunas cosas de dish. lo unico del chef
+- 2026-11-20 — [1cacd44](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/1cacd44ab5f3ef1efece855a24be4bdff7572828) — Rodri: YA, creo
+- 2026-11-20 — [99d0ec1](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/99d0ec1059f80e725aa283e9bccf25fa40c5f3b0) — Rodri: pull
+- 2026-11-20 — [0473a98](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/0473a9874e6a20650df47edab383ea333e6ccee4) — Rodri: Merge branch 'main' of https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion
+- 2026-11-20 — [8d88211](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/8d882118cccff3a4b18cd0ad9494f65ac2968906) — Rodri: dale ya
+- 2026-11-20 — [38d2082](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/38d20826fb67a1ff8d6f6d7547a2a4e8cced9b16) — sarasbmad: main
+- 2026-11-20 — [109a35b](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/109a35bd4a77f69b33334dada62a187fe9721c4d) — Rodri: Merge branch 'main' of https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion
+- 2026-11-20 — [41b2d1c](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/41b2d1cb36d50d8639f969fc26a1163167cf0cb1) — Rodri: òihugyfj`
+- 2026-11-20 — [119ec72](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/119ec722c201724f69c652e9c33ec3bdaf5924c8) — sarasbmad: platisho
+- 2026-11-20 — [f2feb25](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/f2feb25c638c5baf6dee7077c97126c2f1e82936) — Rodri: plato sucisimo
+- 2026-11-20 — [ffbb002](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/ffbb002d3e6840ed532d41f9c5ca6ecc8323c206) — Rodri: Merge branch 'main' of https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion
+- 2026-11-20 — [b96f973](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/b96f973529c19034086be3c6b9974df4e4d9bc4f) — Rodri: dub
+- 2026-11-20 — [89a3389](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/89a3389846a1e8812bde85c6e2d294bdb41f2e64) — sarasbmad: Merge branch 'main' of https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion
+- 2026-11-20 — [62fd649](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/62fd649ca18c89f9a7e8a854a6651d8d285dbc99) — sarasbmad: lavando platos y no por ser mujer
+- 2026-11-20 — [06c7950](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/06c7950dfb1babae18cc5db9dcecde233ae66e8e) — Rodri: dub
+- 2026-11-20 — [204e855](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/204e8558a0f301585515c101974e9c66d4345299) — Rodri: laba
+- 2026-11-20 — [64d3c35](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/64d3c35bfe4bbe0944903e21c99f5f7357d45993) — sarasbmad: yo si trabajo
+- 2026-11-20 — [ed4bd08](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/ed4bd08004622d657742c68ef8704407dfbd50b9) — Rodri: waba
+- 2026-11-20 — [8e01a64](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/8e01a6485dfc6f3309eda3e010ad6a0c27edf475) — Rodri: FUNCIONA TODO, soy un genio
+- 2026-11-20 — [153ed23](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/153ed2360a4e5d04cb375822e2c190fcf54b27b0) — Rodri: Jason
+- 2026-11-20 — [264bb1a](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/264bb1a0f14b0e865f532abda868fa44d6355d83) — sarasbmad: max dishes
+- 2026-11-20 — [f6bf2a7](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/f6bf2a71263e363c7a2c9bc677f3d95434197107) — sarasbmad: json
+- 2026-11-20 — [f16d527](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/f16d527ac6f535ebfed698687c0c135eb792a29a) — Rodri: lbajdsa
+- 2026-11-20 — [70e22c1](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/70e22c11f8ebdfdb5531901dd161c07513d15e62) — Rodri: ya funciona
+- 2026-11-20 — [4bdc0a9](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/4bdc0a917f449cdae4b621e52dee42e1b5255b1c) — Rodri: no funciona nada
+- 2026-11-17 — [ce8bcb4](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/ce8bcb40435303e2a66ca59e4a31723f65908836) — sarasbmad: Merge branch 'main' of https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion
+- 2026-11-17 — [4fbc52f](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/4fbc52f7a5e077586fba9529ae3578c346a2b722) — sarasbmad: fuera la puta carpeta
+- 2026-11-17 — [63b8676](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/63b86761e522f6b1727219539ad035cc62aa2965) — Rodri: Merge branch 'main' of https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion
+- 2026-11-17 — [3f2bccd](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/3f2bccddf3d4c77851d565431905bd0411e5a476) — sarasbmad: Dispensador de platos ya esta
+- 2026-11-17 — [eb52f6f](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/eb52f6f9663e0392d60c67b17481c05583adf08c) — Rodri: wabalaba dub bud
+- 2026-11-17 — [453a572](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/453a572c6a8d0542590d45a91eda1eec45bbd902) — sarasbmad: Merge branches 'main' and 'main' of https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion
+- 2026-11-17 — [98ab647](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/98ab647e6beecd83da4e4882f75882686cd8c26c) — sarasbmad: kjhgfd
+- 2026-11-17 — [cb48bbb](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/cb48bbb2a0a0bab2894962461b61a830ebfcfe71) — Rodri: no sé ni que cambio he hecho
+- 2026-11-17 — [1ae44bb](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/1ae44bb78ba5ae8c05a650ad5a5eb892c5b3c90f) — Rodri: Merge branch 'main' of https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion
+- 2026-11-17 — [693b5ca](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/693b5caa74505b1f316dd3e91aed63c82caee2d9) — Rodri: hrgfedws
+- 2026-11-17 — [aa11d70](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/aa11d70a66adadf325328e08cc6f3b566f9f2bdd) — sarasbmad: Merge branch 'main' of https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion
+- 2026-11-17 — [f990576](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/f9905765fd1db79a08c335d9d586d17eb4d5cb22) — sarasbmad: ...
+- 2026-11-17 — [f608e9a](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/f608e9a6bfc6811ec1a3cc1cc5516f9f88597bf0) — Rodri: por si acaso 2.0
+- 2026-11-17 — [71c1656](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/71c16568ebbd3656b8badc328571f7d12da6df34) — Rodri: por si acaso
+- 2026-11-17 — [e8e348e](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/e8e348e314bdce29b78f6ad73a5c21ce219c3673) — Rodri: wabalaba dub dub
+- 2026-11-17 — [08972f3](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/08972f3a4884f21686004b4848edc86fea8e0c98) — Rodri: cambie los sprites
+- 2026-11-17 — [124d06b](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/124d06bb0cc15bb516528ea0c0a2c43215cdf742) — sarasbmad: Merge branch 'main' of https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion
+- 2026-11-17 — [bf28159](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/bf28159fb7a8f24888a7cf590fa8f4d9994b9239) — sarasbmad: .
+- 2026-11-17 — [790207a](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/790207a1c306b1e51581274cfcf8dd2446b35b39) — Rodri: Merge branch 'main' of https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion
+- 2026-11-17 — [cdd96a8](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/cdd96a8078ef83bd1b0357c5c45c0116d2807629) — Rodri: Que miren para donde van y tal no vaya a ser que se choquen o algo. sabes?
+- 2026-11-17 — [f60e731](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/f60e7319ad79197928301e11218202c6163f0284) — sarasbmad: Merge branch 'main' of https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion
+- 2026-11-17 — [4cfb185](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/4cfb185ca384f8e0f088adb2d72d332ab206f2b4) — sarasbmad: carpeta
+- 2026-11-17 — [debce8c](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/debce8c5b48d0c7fa8212b76300e4f328684a0ce) — Rodri: Merge branch 'main' of https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion
+- 2026-11-16 — [3496f96](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/3496f96779740449cb9a90c3f97440178dd17a55) — Rodri: Bla Bla
+- 2026-11-16 — [fa64b7a](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/fa64b7a92456f3e8c126c42ad56fcbdff71bf359) — sarasbmad: he hecho ...
+- 2026-11-16 — [6849958](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/684995844b4a7d69685f2a35bbe53db6604dff49) — Rodri: más trabajo
+- 2026-11-14 — [64ca4a8](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/64ca4a8bb5f9a7bf99ec9ad9c70d815c3fa1666b) — sarasbmad: dish class
+- 2026-11-14 — [153b349](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/153b3490e9b24d026d282927903ff25b83ae3962) — sarasbmad: papelera hecha
+- 2026-11-14 — [984b50a](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/984b50a7dcad97ea2d56ea9abe0de72d6757c676) — sarasbmad: papelwera
+- 2026-11-14 — [0d9d49d](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/0d9d49d47564ee33d6a3b510bfbdf477b54a9fae) — sarasbmad: tsrea
+- 2026-11-14 — [d13149a](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/d13149a4b5f40112a034da5b5c2a881db74b2068) — sarasbmad: dispenser clase hecha
+- 2026-11-14 — [39fd5a9](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/39fd5a97f2d2ba2b6495cc482ac37280b954d5cf) — sarasbmad: ahora si mybat
+- 2026-11-14 — [d1b446d](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/d1b446da5551b1843dd117c6244af7abccead58b) — sarasbmad: ingredients hecha
+- 2026-11-14 — [729320b](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/729320b119c78b9487034230d97d66153d5cffbd) — sarasbmad: cambios en ingredients
+- 2026-11-14 — [4a7626d](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/4a7626daebb5fb4d323a5006e27069870ec56270) — sarasbmad: encimeras que dispensan cosas.
+- 2026-11-14 — [59b7a56](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/59b7a5646a190d24b5836822571ae20411a5549c) — sarasbmad: tarea
+- 2026-11-14 — [21d8207](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/21d8207388270ba4ba775b39ad23b0c4b991f0d6) — sarasbmad: .
+- 2026-11-11 — [0b647a4](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/0b647a46336c3c97ee012c9857f198bdd49c1291) — Rodri: ya lo he arreglado
+- 2026-11-11 — [4fd3fe5](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/4fd3fe54e0178d09387075d0cfdb80af9cc5e3c8) — Rodri: Merge branch 'main' of https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion
+- 2026-11-11 — [8c7d93a](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/8c7d93a9a6ac9389376df8e50b4627a0e8b941a4) — Rodri: He corregido el problema con las dimensiones del tablero y los límites de movimiento de cada chef
+- 2026-11-11 — [978e673](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/978e673c449a5782a423b381e55ecc63390e42a5) — sarasbmad: cambiada imagen de platosysarten
+- 2026-11-11 — [dce3ea5](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/dce3ea57f6088bc80fcb9a2b1243ba8b3eb3aa12) — sarasbmad: el tablero de imagenes ya esta
+- 2026-11-11 — [72a0057](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/72a00572580f202a012964ff2cb88f827623a7a9) — sarasbmad: la clase square hecha para la imagen de cada casia
+- 2026-11-11 — [aed452d](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/aed452d2cef8287fce71c130268d42192421565c) — Rodri: He hecho el tablero y la GIU
+- 2026-11-10 — [78762b0](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/78762b0e6d3f6435b017759aff98719e4845b9d4) — sarasbmad: info
+- 2026-11-10 — [0bc9f64](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/0bc9f64713e7955e20c83e90e9b1c1cc29b2a06c) — sarasbmad: cree la clase square
+- 2026-11-10 — [c13ff71](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/c13ff71bc4369dd5d57e606c9c91ec1fdf88b7a6) — sarasbmad: añadir sprites
+- 2026-11-10 — [0d8fc10](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/0d8fc10b92d1977f3f7dafed22fd3e12234cc949) — Rodri: he creado un archivo Tasks en el que podemos ir poniendo ideas para implementar y una idea general de como lo podríamos hacer
+- 2026-11-10 — [8df7fb6](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/8df7fb680b471772fe4223d21c54fae0f501321a) — Rodri: cambiar el colkey para que tengan el fondo transparente
+- 2026-11-10 — [4ec90c1](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/4ec90c1696241b0f6bb330ea7c6d48ee315d77a8) — Rodri: cambios en la skin de los chefs, sus botones de accion correspondientes y quitar los marcadores de posición y la lista de los ingredientes
+- 2026-11-10 — [257b027](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/257b027c0f0458c93b38ff77dc643ef1d6bbc90a) — Rodri: He copiado y pegado todo
+- 2026-11-10 — [094fcd6](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/094fcd61ff265600a2142bf027989597d58e808b) — sarasbmad: Merge branch 'main' of https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion
+- 2026-11-10 — [ba7d9ac](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/ba7d9acb4be2c49d1a85a62f44464d09b901f2e7) — sarasbmad: feat: add sprites resource
+- 2026-11-10 — [faaec95](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/faaec955fe5dc3ce46f1451a7538fe0ae2158176) — Rodri: uc3m
+- 2026-11-10 — [b325038](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/b32503859e8bbc0b2f7ee471a6ee6970b24444fb) — Rodri: uuu
+- 2026-11-10 — [58774fa](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/58774fa2579cb8f97493ee9a6a74a7ae45bc9ec0) — Rodri: He cambiado el README por un .md en el que se explica todo lo del proyecto final
+- 2026-11-10 — [d9a0096](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/d9a00964d58765e54adbeb30ef0d5c0d10665730) — Rodri: He creado los archivos para que podamos ir pegando el código de las clases o hacer nuestros propios cambios
+- 2026-11-10 — [bb08a27](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/bb08a271c97aaf3e1a660e28019f48e59b37bb72) — Rodri: Se veeeeeeeeeeeee
+- 2026-11-07 — [56a0267](https://github.com/rnavacerradaescribano1209/Final-Proyect-Programacion/commit/56a026750de098077677cf8ff7091deb301a62da) — Rodri: Waba laba dub dub
