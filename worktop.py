@@ -54,3 +54,7 @@ class Worktop(Station):
         super().draw()
         if self.__dish != None:
             self.__dish.draw(self.x, self.y)
+
+    def reset(self):
+        '''This is the method which will be invoked when a new game starts'''
+        self.__dish = None

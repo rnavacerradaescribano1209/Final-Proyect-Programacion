@@ -12,6 +12,8 @@ from station import Station
 from worktop import Worktop
 from blender import Blender
 from pan import Pan
+from server import Server
+from service import Service
 
 import json
 
@@ -48,6 +50,7 @@ class Board:
         # Setting the attributes
         self.width = self.__data["screen"]["width"]
         self.height = self.__data["screen"]["height"]
+        self.__service = Service(self.__data)
 
         # We create an emptylist that we will fill with all of our Square objects
         self.__squares = []
@@ -81,9 +84,9 @@ class Board:
         # The timer will be used to count the time in frames. The game will run
         #  at 30 frames per second, so we can use the timer to count the
         # seconds. We make it private as we don't expect to use it outside here
-        self.__timer = 0
+        # self.__timer = 0
         
-        self.__wave_time = self.__data["game"]["service_time"] # Empiezo a hacer testing con los 3 minutos
+        # self.__wave_time = self.__data["game"]["service_time"] # Empiezo a hacer testing con los 3 minutos
 
         # In this init we also need to initialize pyxel
         # This instruction is used to initialize pyxel, see API for more
@@ -145,6 +148,8 @@ class Board:
             result = Blender(x,y,self.__data)
         elif name == 'pan':
             result = Pan(x,y,self.__data)
+        elif name == 'server':
+            result = Server(x,y,self.__data,self.__service)
         else:
             result = Square(name,x,y,self.__data)
         return result
@@ -209,10 +214,25 @@ class Board:
         program if Q key is pressed and to move the chef horizontally if an 
         arrow key is pressed."""
         # To exit the game
-
-
         if pyxel.btn(pyxel.KEY_Q):
             pyxel.quit()
+        # Every 30 frames we increase the timer by 1, so it counts the seconds
+        # We skip second 0 so that the timer doesn't pass to 2:59 right away
+        # And we stop counting when the service time (180 seconds for each round) is over
+        if (pyxel.frame_count > 0 and pyxel.frame_count % self.__data["game"]["fps"] == 0
+                and self.__timer < self.__wave_time):
+            self.__timer += 1
+        if not self.__service.is_game_over:
+            if self.__service.is_over:
+                if pyxel.btnp(pyxel.KEY_RETURN):
+                    self.__start_next_level()
+            else:
+                self.__play()
+
+        
+
+    def __play(self):
+        '''This is the method invoked while the game is being played'''
         # To move the chef
         # We change the previous move method of the chef class by the new __move_chef that takes into account if the chef is coliding with anything
         if pyxel.btn(pyxel.KEY_LEFT):
@@ -239,12 +259,17 @@ class Board:
         if pyxel.btnp(pyxel.KEY_RSHIFT):
                     self.__chef_action(self.chef_lower)
 
-        # Every 30 frames we increase the timer by 1, so it counts the seconds
-        # We skip second 0 so that the timer doesn't pass to 2:59 right away
-        # And we stop counting when the service time (180 seconds for each round) is over
-        if (pyxel.frame_count > 0 and pyxel.frame_count % self.__data["game"]["fps"] == 0
-                and self.__timer < self.__wave_time):
-            self.__timer += 1
+        # The game advances 1 frame
+        self.__service.update()
+
+    def __start_next_level(self):
+        '''This method starts the new level'''
+        self.__service.next_level()
+        # Every station is empties
+        for station in self.__stations:
+            self.__stations[station].reset()
+        for chef in (self.chef_lower, self.chef_upper):
+            chef.reset()
 
     def draw(self):
         """This is the pyxel method that gets executed in every iteration of
@@ -302,3 +327,14 @@ class Board:
         # pyxel.blt(15,5,*(1,0,192,24,24),colkey=0)
         # pyxel.blt(50,5,*(1,0,192,24,24),colkey=0)
         # pyxel.blt(85,5,*(1,0,192,24,24),colkey=0)
+
+        # Scores and failures
+        interface = self.__data["interface"]
+        pyxel.text(*interface["score"]["text_pos"], "POINTS: " + str(self.__service.score),interface["score"]["text_colour"])
+        pyxel.text(*interface["failures"]["text_pos"], "FAILURES: " + str(self.__service.failures),interface["failures"]["text_colour"])
+        # Message when the game is stopped
+        message = interface["messages"]
+        if self.__service.is_game_over:
+            pyxel.text(*message["text_pos"], message["game_over"], message["text_colour"])
+        elif self.__service.is_over:
+            pyxel.text(*message["text_pos"], message["level_end"], message["text_colour"])

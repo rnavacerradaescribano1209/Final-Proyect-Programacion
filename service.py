@@ -45,7 +45,7 @@ class Service:
         return self.time_left <= 0
 
     @property
-    def game_over(self) -> bool:
+    def is_game_over(self) -> bool:
         '''This returns whether the max number of failures have been reached'''
         return self.__failures >= self.__data["game"]["mistakes"]
 
@@ -76,3 +76,21 @@ class Service:
         else:
             self.__score += matching.points
             self.__orders.remove(matching)
+
+    def lose_order(self, order):
+        '''This method will be invoked when the time for an order runs out
+        It substracts the corresponding points and adds a penalty
+        :param order: the order lost'''
+        self.__score -= order.penalty
+        # The score cannot be negative
+        if self.__score < 0:
+            self.__score = 0
+        self.__failures += 1
+        self.__orders.remove(order)
+
+    def next_level(self):
+        '''This is the method invoked to start a new level
+        The score and failures are kept. The remaining orders are deleted (not failures)'''
+        self.__level += 1
+        self.__frames = 0
+        self.__orders = []

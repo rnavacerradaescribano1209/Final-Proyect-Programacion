@@ -58,3 +58,7 @@ class Station(Square):
         :param dish: the dish the chef carries, or nothing if he's empty-handed
         :return: the dish the chef will carry after acting, or nothing'''
         raise ValueError('This method must be implemented in the class')
+
+    def reset(self):
+        '''This is the method which will be invoked when a new game level starts
+        Right now it does nothing but each subclass will override it, if appropriate.'''

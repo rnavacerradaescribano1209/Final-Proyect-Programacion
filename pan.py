@@ -76,8 +76,7 @@ class Pan(Station):
             for ingredient in self.__ingredients:
                 dish.fill(ingredient)
         # The pan is left empty
-        self.__ingredients = []
-        self.__preparation = None
+        self.reset()
 
     def __find_recipe(self) -> str|None:
         '''This private method will look for a recipe of the pan made with the ingredients inside.
@@ -90,3 +89,8 @@ class Pan(Station):
         super().draw()
         for ingredient in self.__ingredients:
             ingredient.draw(self.x, self.y)
+
+    def reset(self):
+        '''This is the method which will be invoked when a new game starts'''
+        self.__ingredients = []
+        self.__preparation = None

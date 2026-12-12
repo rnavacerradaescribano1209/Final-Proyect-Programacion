@@ -210,6 +210,15 @@ class Chef:
 
         return (square_x, square_y)
 
+    def reset(self):
+        '''This is the method invoked when a new game starts.
+        The chef will be in the middle of the zone, empty-handed and looking down'''
+        start_x, start_y = self.__data["chef"]["start"][self.__position]
+        self.x = start_x
+        self.y = start_y
+        self.__direction = "down"
+        self.__dish = None
+
 
     # def __str__(self)-> str:
     #     if self.has_dish:

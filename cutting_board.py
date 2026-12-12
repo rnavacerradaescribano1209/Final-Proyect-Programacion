@@ -45,3 +45,7 @@ class CuttingBoard(Station):
         # Now the ingredients
         for ingredient in self.__board_ingredients:
             ingredient.draw(self.x, self.y)
+
+    def reset(self):
+        '''This method empties the cutting board when a new level starts'''
+        self.__board_ingredients = []

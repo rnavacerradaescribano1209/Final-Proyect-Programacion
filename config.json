@@ -23,6 +23,14 @@
             "position": [156,-1],
             "text_pos": [160,6],
             "text_colour": 0
+        },
+        "score": {"text_pos": [124,6], "text_colour": 0},
+        "failures": {"text_pos": [124,18], "text_colour": 0},
+        "messages":{
+            "text_colour": 7,
+            "text_pos": [40,92],
+            "level_end": "WELL DONE! LEVEL COMPLETED - PRESS ENTER",
+            "game_over": "GAME OVER"
         }
     },
 
