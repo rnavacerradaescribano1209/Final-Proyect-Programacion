@@ -10,6 +10,8 @@ from ingredient_dispenser import IngredientDispenser
 from sink import Sink
 from station import Station
 from worktop import Worktop
+from blender import Blender
+from pan import Pan
 
 import json
 
@@ -138,7 +140,11 @@ class Board:
         elif name[-4:] == '_box':
             result = IngredientDispenser(x,y,self.__data,name[:-4])
         elif name == 'worktop':
-            result = Worktop(x,y,self.__data["worktop"])
+            result = Worktop(x,y,self.__data)
+        elif name == 'blender':
+            result = Blender(x,y,self.__data)
+        elif name == 'pan':
+            result = Pan(x,y,self.__data)
         else:
             result = Square(name,x,y,self.__data)
         return result
