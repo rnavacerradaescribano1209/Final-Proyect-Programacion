@@ -87,8 +87,8 @@ class Dish:
             self.__preparation = value
         elif not isinstance(value,str):
             raise TypeError('The preparation must be a str or None')
-        elif value not in self.__dict["recipes"]:
-            raise ValueError(f"The preparation must be one of these: {list(self.__dict["recipes"])}")
+        elif self.__find_recipe(value) is None:
+            raise ValueError(f"{value} is not a valid recipe")
         else:
             self.__preparation = value
         
@@ -125,6 +125,18 @@ class Dish:
         self.__ingredients = []
         self.__preparation = None
 
+    def __find_recipe(self, name:str) -> dict|None:
+        '''This private auxiliary method looks for the recipe in the json
+        :param name: the name of the recipe
+        :return: the dict with the info or the recipe, or None if it's no recipe'''
+        result = None
+        # We go through the json looking for the recipe name
+        for recipe in self.__dict["recipes_info"]:
+            if recipe["name"] == name:
+                result = recipe
+        return result
+
+
     def draw(self, x:int, y:int):
         '''This is the draw method which draws the dish in the corresponding coords
         :param x: the x coord of the dish drawing.
@@ -135,7 +147,7 @@ class Dish:
 
         # Now we draw the preparation, if there is one.
         if self.__preparation is not None:
-            recipe_image = self.__dict["recipe_images"][self.__preparation]
+            recipe_image = self.__find_recipe(self.preparation)["image"]
             bank, u, v, width, height = recipe_image
             pyxel.blt(x,y,bank,u,v,width,height,self.__dict["transparent_color"]) 
         # If there is no completed preparation we draw the ingredient on the dish.

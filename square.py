@@ -50,7 +50,7 @@ class Square:
         '''We use this setter to control the values of x'''
         if not isinstance(value,int):
             raise TypeError("The x coord must be an int.")
-        elif value<0 or (value+self.__dict['squares']['width'])>self.__dict['squares']['board_width']:
+        elif value<0 or (value+self.__dict['screen']['tile_size'])>self.__dict['screen']['width']:
             raise ValueError("The x coordinate must be within the board limits.")
         else:
             self.__x = value
@@ -60,7 +60,7 @@ class Square:
         '''We use this setter to control the values of y'''
         if not isinstance(value,int):
             raise TypeError("The y coord must be an int.")
-        elif value<self.__dict['squares']['service_board_height'] or (value+self.__dict['squares']['height'])>self.__dict['squares']['board_height']:
+        elif value<self.__dict['screen']['service_board_height'] or (value+self.__dict['screen']['tile_size'])>self.__dict['screen']['height']:
             # The height cannot be smaller than the service board height 
             raise ValueError("The y coordinate must be within the board limits.")
         else:
@@ -86,8 +86,9 @@ class Square:
         :param w, h: the width and height of the chef
         We check if any of the borders of the chef are inside the Square
         """
-        return (x < self.x + self.__dict['squares']["width"] and x + w > self.x and
-                y < self.y + self.__dict['squares']["height"] and y + h > self.y)
+        tile = self.__dict['screen']['tile_size']
+        return (x < self.x + tile and x + w > self.x and
+                y < self.y + tile and y + h > self.y)
 
     def __str__(self) -> str:
         '''We invoke this method in order to make sure we are working with the right square, 
