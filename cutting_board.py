@@ -37,3 +37,11 @@ class CuttingBoard(Station):
                 dish.fill(element)
             self.__board_ingredients = []
         return dish
+
+    def draw(self):
+        '''This method makes whatever the cutting board contains visible'''
+        # This draws the cutting board with the inherited draw method from square
+        super().draw()
+        # Now the ingredients
+        for ingredient in self.__board_ingredients:
+            ingredient.draw(self.x, self.y)
