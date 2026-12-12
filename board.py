@@ -33,10 +33,8 @@ class Board:
     #         'worktop','pan','return_platform','plates','worktop','worktop']
     #             ]
 
-    def __init__(self, width: int, height: int, file_name:str ):
+    def __init__(self, file_name:str ):
         """ Method that creates the board.
-        :param width: The width of the board
-        :param height: The height of the board
         :param file_name: The name of the file we are importing our constants from
         The __squares atribute is a list containing the Squares or worktops in the kitchen
         """
@@ -45,8 +43,8 @@ class Board:
             self.__data = json.load(file)
 
         # Setting the attributes
-        self.width = width
-        self.height = height
+        self.width = self.__data["screen"]["width"]
+        self.height = self.__data["screen"]["height"]
 
         # We create an emptylist that we will fill with all of our Square objects
         self.__squares = []
@@ -66,26 +64,24 @@ class Board:
         #     self.__squares.append(row)
 
 
-        # The board will contain a Chef in the middle of it, so one of
-        # the attributes of the board will be a Chef object. Note that what is
-        # at the middle of the board is the top left corner of the chef.
-        self.chef_lower = Chef(self.width // 2, self.height // 3 * 2 ,"lower",self.__data.get("chef"))
-        self.chef_upper = Chef(self.width // 2, self.height // 3 ,"upper",self.__data.get("chef"))
+        # Each chef reads their initial position from the json
+        self.chef_lower = Chef("lower", self.__data)
+        self.chef_upper = Chef("upper", self.__data)
 
         # The timer will be used to count the time in frames. The game will run
         #  at 30 frames per second, so we can use the timer to count the
         # seconds. We make it private as we don't expect to use it outside here
         self.__timer = 0
         
-        self.__wave_time = 180 # Empiezo a hacer testing con los 3 minutos
+        self.__wave_time = self.__data["game"]["service_time"] # Empiezo a hacer testing con los 3 minutos
 
         # In this init we also need to initialize pyxel
         # This instruction is used to initialize pyxel, see API for more
         # parameters
-        pyxel.init(self.width, self.height, title="Pyxel game demo",
-                   display_scale=4)
+        pyxel.init(self.width, self.height, title=self.__data["screen"]["title"],
+                   display_scale=self.__data["screen"]["display_scale"])
         # Loading the pyxres file with the images
-        pyxel.load("sprites.pyxres")
+        pyxel.load(self.__data["screen"]["sprite_file"])
         # Running the game, this will call the update and draw methods in every
         # frame, see API for more
         pyxel.run(self.update, self.draw)
@@ -131,8 +127,8 @@ class Board:
             result = CuttingBoard(x,y,self.__data)
         elif name == 'plates':
             result = DishDispenser(x,y,self.__data)
-        elif name[:-4] == '_box':
-            result = IngredientDispenser(x,y,self.__data,name[-4:])
+        elif name[-4:] == '_box':
+            result = IngredientDispenser(x,y,self.__data,name[:-4])
         else:
             result = Square(name,x,y,self.__data)
         return result
@@ -211,7 +207,7 @@ class Board:
             self.__move_chef(self.chef_upper,"down")#, self.width, self.height)
 
         # Every 30 frames we increase the timer by 1, so it counts the seconds
-        if pyxel.frame_count % 30 == 0:
+        if pyxel.frame_count % self.__data["game"]["fps"] == 0:
             self.__timer += 1
 
     def draw(self):
@@ -227,7 +223,7 @@ class Board:
 
         # This is how much vertical space the service board takes up
 
-        pyxel.blt(0,0,*(1,0,0,192,176))
+        pyxel.blt(0,0,*self.__data["interface"]["background"])
 
         # We draw all the squares with a double loop.
         # for r in range(len(self.__squares)):
@@ -243,8 +239,8 @@ class Board:
 
         # Drawing the chef. Parameters of pyxel.blt are (x, y, sprite_tuple)
         # The * is used to unpack the sprite tuple
-        pyxel.blt(self.chef_lower.x, self.chef_lower.y, *self.chef_lower.image,colkey=0)
-        pyxel.blt(self.chef_upper.x, self.chef_upper.y, *self.chef_upper.image,colkey=0)
+        pyxel.blt(self.chef_lower.x, self.chef_lower.y, *self.chef_lower.image,colkey=self.__data["transparent_color"])
+        pyxel.blt(self.chef_upper.x, self.chef_upper.y, *self.chef_upper.image,colkey=self.__data["transparent_color"])
         # A text to show the position of the chef, parameters of
         # pyxel.text are (x, y, text, color)
         # pyxel.text(10, 10, f"({self.chef_lower.x}, {self.chef_lower.y})", 7)
@@ -255,8 +251,8 @@ class Board:
         if pyxel.btn(pyxel.KEY_LSHIFT):
             pyxel.text(self.chef_upper.x,self.chef_upper.y-8, "ACTION", 3)
 
-        pyxel.blt(156,-1,*(1,0,176,32,16),colkey=0)
-        pyxel.text(160, 6, self.frames_to_fulltime(self.__wave_time-self.__timer)[0]+":"+self.frames_to_fulltime(self.__wave_time-self.__timer)[1], 0)
+        pyxel.blt(*self.__data["interface"]["timer"]["position"],*self.__data["interface"]["timer"]["image"],colkey=self.__data["transparent_color"])
+        pyxel.text(*self.__data["interface"]["timer"]["text_pos"], self.frames_to_fulltime(self.__wave_time-self.__timer)[0]+":"+self.frames_to_fulltime(self.__wave_time-self.__timer)[1], self.__data["interface"]["timer"]["text_colour"])
 
         #Just testing the positions for the tickets
         # pyxel.blt(15,5,*(1,0,192,24,24),colkey=0)

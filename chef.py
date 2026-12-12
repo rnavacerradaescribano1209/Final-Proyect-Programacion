@@ -5,15 +5,25 @@ from dish import Dish
 class Chef:
     """ A first version of the Chef class for the final project. It just
     contains properties and setters. It may or not have a dish """
-    def __init__(self, x: int, y: int, position:str,data:dict):
+    def __init__(self, position:str,data:dict):
         """ Init method of the class
-        :param x: the x of the chef
-        :param y: the y of the chef
+        :param position: the zone of the chef
+        :param data: the dictionary with the json constants
         """
-
-        self.x = x
-        self.y = y
         self.__data = data
+
+        if not isinstance (position,str):
+            raise TypeError("The position must be an string")
+        elif position.lower() not in ["upper","lower"]:
+            raise ValueError ("The position has to be either upper or lower")
+        else:
+            self.__position = position.lower()
+
+        # The chef starts in the middle of its zone
+        start_x, start_y = self.__data["chef"]["start"][self.__position]
+        self.x = start_x
+        self.y = start_y
+        
         # The initial sprite will be always the same, so no parameter is needed
         # In Pyxel the image is a tuple with the coordinates of the image in
         # the image bank.
@@ -27,12 +37,7 @@ class Chef:
         # else:
         #     self.has_dish = False
 
-        if not isinstance (position,str):
-            raise TypeError("The position must be an string")
-        elif position.lower() not in ["upper","lower"]:
-            raise ValueError ("The position has to be either upper or lower")
-        else:
-            self.__position = position.lower()
+
 
         # if position=="upper":
         #     self.image = (0,0,0,16,16)
@@ -66,7 +71,7 @@ class Chef:
     @property
     def image(self) -> tuple:
         '''The image of the chef depending on where he's looking and his zone'''
-        return tuple(self.__data[self.__position][self.__direction])
+        return tuple(self.__data["chef"][self.__position][self.__direction])
 
 
     
@@ -111,8 +116,8 @@ class Chef:
     def direction(self, value: str):
         if not isinstance(value, str):
             raise TypeError("The direction must be a str")
-        elif value not in self.__data["directions"]:
-            raise ValueError(f"The direction must be in {list(self.__data['directions'])}")
+        elif value not in self.__data["chef"]["directions"]:
+            raise ValueError(f"The direction must be in {list(self.__data['chef']['directions'])}")
         else:
             self.__direction = value
 
@@ -157,8 +162,8 @@ class Chef:
         #     raise ValueError("The board_x_size must be a positive integer")
         # elif board_y_size < 1:
         #     raise ValueError("The board_y_size must be a positive integer")
-        elif direction.lower() not in self.__data["directions"]:
-            raise ValueError(f"The direction must be in {self.__data['directions']}")
+        elif direction.lower() not in self.__data["chef"]["directions"]:
+            raise ValueError(f"The direction must be in {self.__data['chef']['directions']}")
         # We convert the direction to lower case to avoid problems with upper
         # case letters
         direction = direction.lower()
@@ -166,17 +171,17 @@ class Chef:
         # sprite. We can move the chef to the right if the rightmost
         # x-coordinate of the chef is less than the board size. It will be
         # the x-coordinate of the chef plus the width of the sprite. The
-        if direction == "right" and self.x + self.image[3] < self.__data.get("board_width"):
+        if direction == "right" and self.x + self.image[3] < self.__data["screen"]["width"]:
             self.x += 1
             # self.image = self.__data[self.__position][0]
         # We can move the chef to the left if its x-coordinate is > 0
         elif direction == "left" and self.x > 0:
             self.x -= 1
             # self.image = self.__data[self.__position][1]
-        elif direction == "up" and self.y > self.__data.get("service_board_height"):
+        elif direction == "up" and self.y > self.__data["screen"]["service_board_height"]:
             self.y -= 1
             # self.image = self.__data[self.__position][2]
-        elif direction == "down" and self.y + self.image[4] < self.__data.get("board_height"):
+        elif direction == "down" and self.y + self.image[4] < self.__data["screen"]["height"]:
             self.y += 1
             # self.image = self.__data[self.__position][3]
         
@@ -187,7 +192,7 @@ class Chef:
     def facing_square(self) -> tuple:
         '''Calculates which are the coords of the square the chef is looking at
         :return: a tuple (x,y) with the coords of the square (left-upper corner)'''
-        tile = self.__data["tile_size"]
+        tile = self.__data["screen"]["tile_size"]
         #Calculating the center of the chef because it's the best approx of the square he's in
         center_x = self.x + self.image[3]//2
         center_y = self.y + self.image[4]//2

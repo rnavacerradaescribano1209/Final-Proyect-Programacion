@@ -15,4 +15,4 @@ from board import Board
 # The path is relative to the main.py file
 config_path = Path(__file__).parent / "config.json"
 # Creating the board object will also initialize pyxel
-board = Board(192,176,str(config_path))
+board = Board(str(config_path))

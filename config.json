@@ -1,4 +1,13 @@
 {
+    "screen":{
+        "width": 192,
+        "height":176,
+        "service_board_height": 32,
+        "tile_size": 16,
+        "display_scale": 4,
+        "title": "Service Rush",
+        "sprite_file": "sprites.pyxres"
+    },
 
     "clean_dish_image": [0,32,80,16,16],
     "dirty_dish_image": [0,48,112,16,16],
@@ -6,6 +15,18 @@
     "dish_dispenser":{
         "max_dishes": 5
     },
+
+    "interface": {
+        "background": [1,0,0,192,176],
+        "timer": {
+            "image": [1,0,176,32,16],
+            "position": [156,-1],
+            "text_pos": [160,6],
+            "text_colour": 0
+        }
+    },
+
+
     "ingredients":{
         "ingredients_list":{
             "potato":[0,16,48,16,16],
@@ -22,29 +43,23 @@
         },
 
         "triturated_ingredient_list": {
-        "triturated_potato": [0,16,192,16,16],
-        "triturated_chorizo": [0,48,192,16,16],
-        "triturated_onion" : [0,32,192,16,16],
-        "triturated_tomato": [0,0,192,16,16],
-        "triturated_egg": [0,0,208,16,16]
+        "potato": [0,16,192,16,16],
+        "chorizo": [0,48,192,16,16],
+        "onion" : [0,32,192,16,16],
+        "tomato": [0,0,192,16,16],
+        "egg": [0,0,208,16,16]
         },
 
         "cooked_ingredient_list": {
-        "cooked_potato": [0,16,224,16,16],
-        "cooked_chorizo": [0,48,208,16,16],
-        "cooked_onion" : [0,0,224,16,16],
-        "cooked_tomato": [0,32,208,16,16],
-        "cooked_egg": [0,16,208,16,16]
+        "potato": [0,16,224,16,16],
+        "chorizo": [0,48,208,16,16],
+        "onion" : [0,0,224,16,16],
+        "tomato": [0,32,208,16,16],
+        "egg": [0,16,208,16,16]
         }
     },
 
     "conts":["chorizo","egg","onion","tomato","potato"],
-
-    "recipes":["gazpacho", "broken_eggs", "omelette"],
-
-    "recipe_images": {"gazpacho": [0,48,80,16,16],
-                "broken_eggs": [0,0,96,16,16],
-                "omelette": [0,16,96,16,16]},
 
     "squares":{
         "images" : {
@@ -63,6 +78,7 @@
     },
 
     "chef" :{
+        "start": {"upper":[88,64], "lower":[88,128]},
         "directions": ["left","right","up","down"],
         "board_width" : 192,
         "board_height" : 176,
@@ -102,6 +118,58 @@
         "dishes":["gazpacho","omelette","broken eggs with chorizo"],
         "base":[1,0,192,24,24],
         "positions":[[15,5],[50,5],[85,5]]
-    }
+    },
 
+    "game": {"service_time": 180,
+        "mistakes": 3,
+        "max_orders": 3,
+        "time_before_first": 3,
+        "number_of_orders":4,
+        "addition_per_level": 1,
+        "fps": 30
+    },
+
+    "recipes_info": [
+        {
+            "name": "gazpacho",
+            "image": [0,48,80,16,16],
+            "ingredients": [
+                { "name": "tomato", "chopped": true},
+                {"name": "onion", "chopped": true}
+            ],
+            "equipment": "blender",
+            "zone": "upper",
+            "points": 10,
+            "time_limit": 48,
+            "penalty":5
+        },
+        {
+            "name": "omelette",
+            "image": [0,16,96,16,16],
+            "ingredients": [
+                { "name": "potato", "chopped": true},
+                {"name": "onion", "chopped": true},
+                {"name": "egg", "chopped": false}
+            ],
+            "equipment": "pan",
+            "zone": "lower",
+            "points": 12,
+            "time_limit": 60,
+            "penalty":6
+        },
+        {
+            "name": "broken_eggs",
+            "image": [0,0,96,16,16],
+            "ingredients": [
+                { "name": "potato", "chopped": true},
+                {"name": "egg", "chopped": false},
+                {"name": "chorizo", "chopped": true}
+            ],
+            "equipment": "pan",
+            "zone": "lower",
+            "points": 12,
+            "time_limit": 60,
+            "penalty":6
+        }
+    ]
 }
