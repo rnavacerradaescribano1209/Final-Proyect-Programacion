@@ -29,7 +29,7 @@ class Board:
         The __squares atribute is a list containing the Squares or worktops in the kitchen
         """
 
-        with open (file_name, "r", encoding="utf-8") as file:
+        with open (file_name, "r") as file:
             self.__data = json.load(file)
 
         # Setting the attributes
