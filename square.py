@@ -1,5 +1,4 @@
 import pyxel
-# import json
 
 # Creating a class called Square, which will represent a square of the board. 
 class Square:
@@ -24,8 +23,6 @@ class Square:
             raise ValueError("The value must be " + str(tuple(self.__dict['squares']["images"])))
         else:
             self.__value = value.lower()
-
-        # self.is_active = False
 
         self.x = x
         self.y = y
@@ -72,13 +69,6 @@ class Square:
         It's a read-only in order for the subclasses to use it.'''
         return self.__dict
 
-    # @dictionary.setter
-    # def dictionary(self,dictionary:dict):
-    #     if not isinstance(dictionary,dict):
-    #         raise TypeError("Square must recieve a dictionary")
-    #     else:
-    #         self.__dict = dictionary
-
     def overlaps(self, x: int, y: int, w: int, h: int) -> bool:
         """
         True if the rectangle (x, y, w, h) overlaps this square
@@ -116,8 +106,5 @@ class Square:
     def draw(self):
         '''This is the pyxel method that draws the square.
         In this case, we are drawing the squares.'''
-        # Unpacking the tuple
-        # bank, u, v, width, height = self.__dict['squares']["images"][self.value]
-        # pyxel.blt(x, y, bank, u, v, width, height)
         bank, u, v, width, height = self.__dict['squares']["images"][self.value]
         pyxel.blt(self.x, self.y, bank, u, v, width, height)

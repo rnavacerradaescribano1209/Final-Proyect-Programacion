@@ -23,23 +23,6 @@ import json
 class Board:
     """This class contains a simple board"""
     
-    # Adding a list which represents the layout of the board.
-        # You are not adding it any more
-    # LAYOUT = [
-    #     ['onion_box', 'egg_box', 'chorizo_box', 'worktop', 'cutting_board', 
-    #         'worktop', 'blender', 'worktop','worktop','worktop','worktop', 'server'],
-    #     ['floor'] * 12,
-    #     ['floor'] * 12,
-    #     ['floor'] * 12,
-    #     ['wall','hand_over_wt', 'wall','hand_over_wt','wall','bin','wall','hand_over_wt',
-    #         'wall','sink','hand_over_wt', 'wall'],
-    #     ['floor'] * 12,
-    #     ['floor'] * 12,
-    #     ['floor'] * 12,
-    #     ['tomato_box','potato_box', 'worktop','worktop','worktop','cutting_board',
-    #         'worktop','pan','return_platform','plates','worktop','worktop']
-    #             ]
-
     def __init__(self, file_name:str ):
         """ Method that creates the board.
         :param file_name: The name of the file we are importing our constants from
@@ -78,38 +61,17 @@ class Board:
             if isinstance(square, Station):
                 self.__stations[(square.x, square.y)] = square
 
-        # self.__service_board = Square('service_board',self.data.get("squares"))
-
-        # Building a Square object for every name in the layout.
-        # Creating an empty list to store them.
-        # self.__squares = []
-        # # Creating a loop to do it:
-        # for line in self.LAYOUT:
-        #     row = []
-        #     for element in line:
-        #         row.append(Square(element,self.data.get("squares")))
-        #     self.__squares.append(row)
-
-
         # Each chef reads their initial position from the json
         self.chef_lower = Chef("lower", self.__data)
         self.chef_upper = Chef("upper", self.__data)
 
-        # The timer will be used to count the time in frames. The game will run
-        #  at 30 frames per second, so we can use the timer to count the
-        # seconds. We make it private as we don't expect to use it outside here
-        # self.__timer = 0
-        # self.__wave_time = self.__data["game"]["service_time"] # Empiezo a hacer testing con los 3 minutos
-
-        # In this init we also need to initialize pyxel
-        # This instruction is used to initialize pyxel, see API for more
-        # parameters
+        # Initializing pyxel
         pyxel.init(self.width, self.height, title=self.__data["screen"]["title"],
                    display_scale=self.__data["screen"]["display_scale"])
         # Loading the pyxres file with the images
         pyxel.load(self.__data["screen"]["sprite_file"])
         # Running the game, this will call the update and draw methods in every
-        # frame, see API for more
+        # frame
         pyxel.run(self.update, self.draw)
 
     # Properties and setters
@@ -219,8 +181,7 @@ class Board:
         else:
             s = str(seconds % 60)
         m = str(seconds // 60)
-        return(m,s)
-                
+        return(m,s)             
 
     def update(self):
         """ This is the pyxel method that gets executed in every iteration of
@@ -231,12 +192,7 @@ class Board:
         # To exit the game
         if pyxel.btn(pyxel.KEY_Q):
             pyxel.quit()
-        # Every 30 frames we increase the timer by 1, so it counts the seconds
-        # We skip second 0 so that the timer doesn't pass to 2:59 right away
-        # And we stop counting when the service time (180 seconds for each round) is over
-        # if (pyxel.frame_count > 0 and pyxel.frame_count % self.__data["game"]["fps"] == 0
-        #         and self.__timer < self.__wave_time):
-        #     self.__timer += 1
+        # The restart of the game once the time is over
         if not self.__service.is_game_over:
             if self.__service.is_over:
                 if pyxel.btnp(pyxel.KEY_RETURN):
@@ -244,29 +200,27 @@ class Board:
             else:
                 self.__play()
 
-        
-
     def __play(self):
         '''This is the method invoked while the game is being played'''
         # To move the chef
         # We change the previous move method of the chef class by the new __move_chef that takes into account if the chef is coliding with anything
         if pyxel.btn(pyxel.KEY_LEFT):
-            self.__move_chef(self.chef_lower,"left")#, self.width, self.height)
+            self.__move_chef(self.chef_lower,"left")
         if pyxel.btn(pyxel.KEY_RIGHT):
-            self.__move_chef(self.chef_lower,"right")#, self.width, self.height)
+            self.__move_chef(self.chef_lower,"right")
         if pyxel.btn(pyxel.KEY_UP):
-            self.__move_chef(self.chef_lower,"up")#, self.width, self.height)
+            self.__move_chef(self.chef_lower,"up")
         if pyxel.btn(pyxel.KEY_DOWN):
-            self.__move_chef(self.chef_lower,"down")#, self.width, self.height)
+            self.__move_chef(self.chef_lower,"down")
 
         if pyxel.btn(pyxel.KEY_A):
-            self.__move_chef(self.chef_upper,"left")#, self.width, self.height)
+            self.__move_chef(self.chef_upper,"left")
         if pyxel.btn(pyxel.KEY_D):
-            self.__move_chef(self.chef_upper,"right")#, self.width, self.height)
+            self.__move_chef(self.chef_upper,"right")
         if pyxel.btn(pyxel.KEY_W):
-            self.__move_chef(self.chef_upper,"up")#, self.width, self.height)
+            self.__move_chef(self.chef_upper,"up")
         if pyxel.btn(pyxel.KEY_S):
-            self.__move_chef(self.chef_upper,"down")#, self.width, self.height)
+            self.__move_chef(self.chef_upper,"down")
 
         # Action keys
         if pyxel.btnp(pyxel.KEY_LSHIFT):
@@ -295,22 +249,10 @@ class Board:
         # Erasing the previous screen
         pyxel.cls(0)
 
-        # Drawing the service board:
-        # self.__service_board.draw(0,0)
-
         # This is how much vertical space the service board takes up
-
         pyxel.blt(0,0,*self.__data["interface"]["background"])
 
-        # We draw all the squares with a double loop.
-        # for r in range(len(self.__squares)):
-        #     for s in range(len(self.__squares[r])):
-        #         self.__squares[r][s].draw(s * self.data.get("width"), self.data.get("service_board_height") + r*self.data.get("height"))
-
-        # for i in self.data.get("layout"):
-        #     square = Square(*i,self.data.get("squares"))
-        #     square.draw()
-
+        # We draw all the squares
         for square in self.__squares:
             square.draw()
 
@@ -326,19 +268,7 @@ class Board:
         pyxel.blt(self.chef_lower.x, self.chef_lower.y, *self.chef_lower.image,colkey=self.__data["transparent_color"])
         pyxel.blt(self.chef_upper.x, self.chef_upper.y, *self.chef_upper.image,colkey=self.__data["transparent_color"])
 
-        # A text to show the position of the chef, parameters of
-        # pyxel.text are (x, y, text, color)
-        # pyxel.text(10, 10, f"({self.chef_lower.x}, {self.chef_lower.y})", 7)
-        # pyxel.text(10, 20, f"({self.chef_upper.x}, {self.chef_upper.y})", 3)
-
-        # if pyxel.btn(pyxel.KEY_RSHIFT):
-        #     pyxel.text(self.chef_lower.x,self.chef_lower.y-8, "ACTION", 7)
-        # if pyxel.btn(pyxel.KEY_LSHIFT):
-        #     pyxel.text(self.chef_upper.x,self.chef_upper.y-8, "ACTION", 3)
-
-
         pyxel.blt(*self.__data["interface"]["timer"]["position"],*self.__data["interface"]["timer"]["image"],colkey=self.__data["transparent_color"])
-        # pyxel.text(*self.__data["interface"]["timer"]["text_pos"], self.frames_to_fulltime(self.__wave_time-self.__timer)[0]+":"+self.frames_to_fulltime(self.__wave_time-self.__timer)[1], self.__data["interface"]["timer"]["text_colour"])
 
         # We take the time left from the service, which is the one that controls the level
         minutes, seconds = self.frames_to_fulltime(self.__service.time_left)

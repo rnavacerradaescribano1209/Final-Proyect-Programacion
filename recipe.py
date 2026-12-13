@@ -76,12 +76,3 @@ class Recipe:
             if not found:
                 result = False
         return result
-
-    # def __same(self, required: dict, ingredient: Ingredient) -> bool:
-    #     """This private method checks whether an ingredient is the one the recipe asks for.
-    #     :param required: the dictionary of one ingredient of the recipe
-    #     :param ingredient: the Ingredient object to check
-    #     :return: True if it is the same ingredient in the same state"""
-    #     # All the recipes use raw ingredients that have not been blended
-    #     return (ingredient.name == required["name"] and ingredient.chopped == required["chopped"]
-    #             and not ingredient.triturated and ingredient.raw)

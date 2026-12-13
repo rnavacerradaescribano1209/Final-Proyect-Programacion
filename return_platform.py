@@ -25,11 +25,6 @@ class ReturnPlatform(Station):
         # Dirty dishes already on the platform, waiting for a chef
         self.__dishes = []
 
-    # @property
-    # def dishes_waiting(self) -> int:
-    #     '''This returns how many dirty dishes are on the platform'''
-    #     return len(self.__dishes)
-
     def send_back(self, dish: Dish):
         '''
         This method is invoked by the server when a dish is handed in
