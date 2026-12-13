@@ -25,11 +25,20 @@
             "text_pos": [160,6],
             "text_colour": 0
         },
-        "score": {"text_pos": [124,6], "text_colour": 0},
-        "failures": {"text_pos": [124,18], "text_colour": 0},
+        "score": {
+            "image": [1,32,176,32,16],
+            "position": [156,14],
+            "text_pos": [160,21],
+            "text_colour": 0,
+            "text_font": "minifont"},
+        "failures": {"text_pos": [120,15], "text_colour": 8, "text_font": "minifont"},
         "messages":{
             "text_colour": 7,
-            "text_pos": [40,92],
+            "char_width": 3,
+            "char_height": 5,
+            "char_gap": 1,
+            "box_margin": 2,
+            "box_image": [2,0,0],
             "level_end": "WELL DONE! LEVEL COMPLETED - PRESS ENTER",
             "game_over": "GAME OVER"
         }
@@ -123,9 +132,14 @@
         "base":[1,0,192,24,24],
         "positions":[[15,5],[50,5],[85,5]],
         "icon_offset":[4,0],
-        "ingredients_offset":[0,16],
-        "ingredient_scale":0.5,
-        "ingredient_step":8,
+        "ingredient_images":{
+            "tomato":[0,64,64,8,8],
+            "potato":[0,72,64,8,8],
+            "onion":[0,80,64,8,8],
+            "chorizo":[0,88,64,8,8],
+            "egg":[0,96,64,8,8]
+        },
+        "ingredient_slots":[[0,16],[8,16],[16,16]],
         "counter_offset":[26,9],
         "counter_colour":0
     },

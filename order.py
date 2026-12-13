@@ -58,15 +58,16 @@ class Order:
         pyxel.blt(x, y, *ticket["base"], colkey)
         icon_x, icon_y = ticket["icon_offset"]
         pyxel.blt(x + icon_x, y + icon_y, *self.__recipe.image, colkey)
-        # The ingredients, smaller so that they fit in a row under the icon
-        ing_x, ing_y = ticket["ingredients_offset"]
-        scale = ticket["ingredient_scale"]
-        for ingredient in self.__recipe.ingredients:
-            image = ingredient.image
-            # Pyxel scales the image around its centre, so we move it to keep it in place
-            shift = image[3] * (1 - scale) / 2
-            pyxel.blt(x + ing_x - shift, y + ing_y - shift, *image, colkey, scale=scale)
-            ing_x += ticket["ingredient_step"]
+        # The ingredients, with their small ticket sprites, each one in its own slot
+        # (3 slots, because no recipe has more than 3 ingredients)
+        slots = ticket["ingredient_slots"]
+        ingredients = self.__recipe.ingredients
+        for i in range(len(ingredients)):
+            # If a recipe had more ingredients than slots, the extra ones are not drawn
+            if i < len(slots):
+                slot_x, slot_y = slots[i]
+                image = ticket["ingredient_images"][ingredients[i].name]
+                pyxel.blt(x + slot_x, y + slot_y, *image, colkey)
         # The time counter
         text_x, text_y = ticket["counter_offset"]
         pyxel.text(x + text_x, y + text_y, str(self.time_left), ticket["counter_colour"])

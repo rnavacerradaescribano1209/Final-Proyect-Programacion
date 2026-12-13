@@ -266,22 +266,44 @@ class Board:
         pyxel.blt(self.chef_lower.x, self.chef_lower.y, *self.chef_lower.image,colkey=self.__data["transparent_color"])
         pyxel.blt(self.chef_upper.x, self.chef_upper.y, *self.chef_upper.image,colkey=self.__data["transparent_color"])
 
-        pyxel.blt(*self.__data["interface"]["timer"]["position"],*self.__data["interface"]["timer"]["image"],colkey=self.__data["transparent_color"])
 
         # We take the time left from the service, which is the one that controls the level
         minutes, seconds = self.frames_to_fulltime(self.__service.time_left)
-        pyxel.text(*self.__data["interface"]["timer"]["text_pos"], minutes + ":" + seconds, self.__data["interface"]["timer"]["text_colour"])
+        interface = self.__data["interface"]
+        pyxel.blt(*interface["timer"]["position"],*interface["timer"]["image"],colkey=self.__data["transparent_color"])
+        pyxel.text(*interface["timer"]["text_pos"], minutes + ":" + seconds, interface["timer"]["text_colour"])
 
+        # Scores and failures
+
+        pyxel.blt(*interface["score"]["position"],*interface["score"]["image"],colkey=self.__data["transparent_color"])
+
+        pyxel.text(*interface["score"]["text_pos"], "pts: " + str(self.__service.score),interface["score"]["text_colour"])
+        pyxel.text(*interface["failures"]["text_pos"], "FAILS: " + str(self.__service.failures),interface["failures"]["text_colour"])
+        
         # The tickets of the orders waiting
         self.__service.draw()
 
-        # Scores and failures
-        interface = self.__data["interface"]
-        pyxel.text(*interface["score"]["text_pos"], "POINTS: " + str(self.__service.score),interface["score"]["text_colour"])
-        pyxel.text(*interface["failures"]["text_pos"], "FAILURES: " + str(self.__service.failures),interface["failures"]["text_colour"])
         # Message when the game is stopped
         message = interface["messages"]
         if self.__service.is_game_over:
-            pyxel.text(*message["text_pos"], message["game_over"], message["text_colour"])
+            self.__draw_message(message["game_over"])
         elif self.__service.is_over:
-            pyxel.text(*message["text_pos"], message["level_end"], message["text_colour"])
+            self.__draw_message(message["level_end"])
+
+    def __draw_message(self, text: str):
+        '''This private method draws a message centred on the screen, over a black box
+        that sticks out box_margin pixels on every side of the text.
+        :param text: the message to draw'''
+        message = self.__data["interface"]["messages"]
+        # Each character is char_width pixels wide and there is a gap between two characters
+        text_width = len(text) * message["char_width"] + (len(text) - 1) * message["char_gap"]
+        text_height = message["char_height"]
+        # The text is centred on the screen
+        x = (self.width - text_width) // 2
+        y = (self.height - text_height) // 2
+        # The black box behind it, bigger than the text by the margin on each side
+        # (no transparent colour here, otherwise the black box would not be drawn)
+        margin = message["box_margin"]
+        pyxel.blt(x - margin, y - margin, *message["box_image"],
+                  text_width + 2 * margin, text_height + 2 * margin)
+        pyxel.text(x, y, text, message["text_colour"])
