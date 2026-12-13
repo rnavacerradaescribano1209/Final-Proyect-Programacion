@@ -16,7 +16,7 @@ class DishDispenser(Station):
 
     def chef_acts(self, dish: (Dish|None)) -> (Dish | None):
         '''This is the inherited method which will be invoked when we act on the dish dispenser.
-        :return: either a Dish object or nothing. If we have already extracted 5 dishes, it will return nothing.
+        :return: either a Dish object or nothing. If we have already extracted the max number of dishes, it will return nothing.
         Otherwise, if the chef is empty handed, it will return a dish. If the chef has a dish it won't do anything'''
         if self.__dispensed < self.dictionary["dish_dispenser"]["max_dishes"] and dish == None:
             self.__dispensed += 1

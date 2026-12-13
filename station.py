@@ -15,43 +15,7 @@ class Station(Square):
         :param y: the y coord of the station
         :param dictionary: used to access the json constants.'''
         super().__init__(value, x, y, dictionary)
-
-    # @property
-    # def x(self) -> int:
-    #     '''This returns the x coordinate of the station'''
-    #     return self.__x
-
-    # @property
-    # def y(self) -> int:
-    #     '''This returns the y coordinate of the station'''
-    #     return self.__y
-
-    # @property
-    # def dictionary(self)-> dict:
-    #     '''This returns the dictionary which contains the json constants'''
-    #     return self.__dict
-
-    # @x.setter
-    # def x(self, value:int):
-    #     '''We use this setter to control the values of x'''
-    #     if not isinstance(value,int):
-    #         raise TypeError("The x coord must be an int.")
-    #     elif value<0 or (value+self.__dict['width'])>self.__dict['board_width']:
-    #         raise ValueError("The x coordinate must be within the board limits.")
-    #     else:
-    #         self.__x = value
-
-    # @y.setter
-    # def y(self, value:int):
-    #     '''We use this setter to control the values of y'''
-    #     if not isinstance(value,int):
-    #         raise TypeError("The y coord must be an int.")
-    #     elif value<self.__dict['service_board_height'] or (value+self.__dict['height'])>self.__dict['board_height']:
-    #         # The height cannot be smaller than the service board height 
-    #         raise ValueError("The y coordinate must be within the board limits.")
-    #     else:
-    #         self.__y = value
-
+        
     def chef_acts(self, dish: (Dish|None)) -> (Dish | None):
         '''This method will be invoked when a chef acts on a station. If it is not implemented in said class, 
         an error will be raised.

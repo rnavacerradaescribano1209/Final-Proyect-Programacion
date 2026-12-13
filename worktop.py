@@ -12,12 +12,11 @@ class Worktop(Station):
         This is the init method of the Worktop subclass.
         :param x: the x coordinates of the worktop
         :param y: the y coordinates of the worktop
-        :param dictionary: used to access the json constant [🍐 REMOVE IF NECESARY]
+        :param data: used to access the json constant 
         """ 
         super().__init__("worktop", x, y, data)
         # A worktop always starts empty
         self.__dish = None
-        self.__data = data
 
     @property
     def dish(self) -> Dish|None:
