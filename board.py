@@ -29,7 +29,7 @@ class Board:
         The __squares atribute is a list containing the Squares or worktops in the kitchen
         """
 
-        with open (file_name, "r", encoding="utf-8") as file: #El encoding es para que no de error por la pera de las narices, luego se quita si eso
+        with open (file_name, "r") as file: 
             self.__data = json.load(file)
 
         # Setting the attributes
@@ -185,10 +185,8 @@ class Board:
 
     def update(self):
         """ This is the pyxel method that gets executed in every iteration of
-        the game (every frame). You need to put here all the code that has to
-        be executed in every frame. Now it contains the logic to exit the
-        program if Q key is pressed and to move the chef horizontally if an 
-        arrow key is pressed."""
+        the game (every frame). It contains the logic to exit the
+        program if Q key is pressed and the restart of the game once it ends, or the __play method otherwise"""
         # To exit the game
         if pyxel.btn(pyxel.KEY_Q):
             pyxel.quit()

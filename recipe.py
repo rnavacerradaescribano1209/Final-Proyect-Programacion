@@ -8,17 +8,17 @@ class Recipe:
         """
         This is the init method of the Recipe class.
         :param info: the dictionary of one recipe of "recipes_info" in the json
-        :param data: the whole json, needed to create the Ingredient objects
-        :param __name: the name of the recipe
-        :param __image: the image of the recipe
-        :param __ingredients: the ingredients the recepy needs and in what form (raw or chopped)
-        :param __equipment: the equipment necesary to cook the recepy
-        :param __points: the points the recepy gives given a success
-        :param __time_limit: the ammount of time an order of a recepy can wait
-        :param __penalty: the ammount of points substracted from the total when it's nor correctlh cooked
-        """
+        :param data: the whole json, needed to create the Ingredient objects"""
         if not isinstance(info, dict) or not isinstance(data, dict):
             raise TypeError("The info of a recipe and the data must be dictionaries")
+        # self.__name is the name of the recipe
+        # self.__image is the image of the recipe
+        # self.__ingredients is the ingredients the recepy needs and in what form (raw or chopped)
+        # self.__equipment is the equipment necesary to cook the recepy
+        # self.__points is the points the recepy gives given a success
+        # self.__time_limit is the ammount of time an order of a recepy can wait
+        # self.__penalty is the ammount of points substracted from the total when it's nor correctlh cooked
+        
         self.__name = info["name"]
         self.__image = tuple(info["image"])
         # The ingredients the recipe needs, as Ingredient objects in the right state

@@ -6,7 +6,8 @@ class Service:
     '''This is the class used to store the state of the game'''
     def __init__(self, data:dict, recipes:list):
         '''This is the init method of the Service class
-        :param data: the dict used to access the constants in the json'''
+        :param data: the dict used to access the constants in the json
+        :param recipes: the list of the recipe info of the game'''
         self.__data = data
         self.__recipes = recipes
 
@@ -30,12 +31,12 @@ class Service:
 
     @property
     def score(self) -> int:
-        '''This returns the score of current level'''
+        '''This returns the score'''
         return self.__score
 
     @property
     def failures(self) -> int:
-        '''This returns the failures in the current level'''
+        '''This returns the failures'''
         return self.__failures
 
     @property
@@ -91,8 +92,6 @@ class Service:
             order.update()
             if order.is_expired:
                 self.__lose_order(order)
-
-        # CREATION OF NEW ORDERS AND COUNTDOWN
 
     def deliver(self, dish:Dish):
         '''This method is invoked when a dish is handed in the delivery station

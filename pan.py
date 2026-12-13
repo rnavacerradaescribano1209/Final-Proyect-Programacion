@@ -12,7 +12,8 @@ class Pan(Station):
         '''This is the init method of the Pan subclass.
         :param x: the x coord of the pan
         :param y: the y coord of the pan
-        :param dictionary: used to access the json constants'''
+        :param dictionary: used to access the json constants
+        :param recipes: the list of the recipe info of the game'''
         super().__init__('pan', x, y, dictionary)
         # The ingredients inside the pan. It always starts empty
         self.__ingredients = []
@@ -83,7 +84,6 @@ class Pan(Station):
 
     def __find_recipe(self) -> str|None:
         '''This private method will look for a recipe of the pan made with the ingredients inside.
-        BLOCK 3: for now it always returns None, so no recipe is ever made.
         :return: the name of the recipe, or None if there is no recipe'''
         result = None
         # We look for a recipe of this equipment made exactly with the ingredients inside

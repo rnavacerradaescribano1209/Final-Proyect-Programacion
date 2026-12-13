@@ -8,8 +8,6 @@ class Dish:
         '''This is the init method of the Dish class.
         :param dictionary: used to access the json constants'''
         self.__dict = dictionary
-        # self.x = x
-        # self.y = y
         self.__ingredients = []
         self.dirty = False
         # A new dish has no preparation

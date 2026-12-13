@@ -1,5 +1,4 @@
-# import random
-# import json
+
 from dish import Dish
 
 class Chef:
@@ -82,11 +81,8 @@ class Chef:
 
     def move(self, direction: str): 
         """
-        This is an example of how to move the chef horizontally. No obstacles
-        in the board are considered.
-        :param direction: a string which can be 'left' or 'right'
-        :param board_x_size: the horizontal size of the board, to check the
-         limits
+        This is how to move the chef one pixel in the four directions.
+        :param direction: a string which can be 'left' , 'up', 'down' or 'right'
         """
         # Checking the type and value of the parameters
         if not isinstance(direction, str):
