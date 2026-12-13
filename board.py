@@ -85,7 +85,6 @@ class Board:
         #  at 30 frames per second, so we can use the timer to count the
         # seconds. We make it private as we don't expect to use it outside here
         # self.__timer = 0
-        
         # self.__wave_time = self.__data["game"]["service_time"] # Empiezo a hacer testing con los 3 minutos
 
         # In this init we also need to initialize pyxel
@@ -219,9 +218,9 @@ class Board:
         # Every 30 frames we increase the timer by 1, so it counts the seconds
         # We skip second 0 so that the timer doesn't pass to 2:59 right away
         # And we stop counting when the service time (180 seconds for each round) is over
-        if (pyxel.frame_count > 0 and pyxel.frame_count % self.__data["game"]["fps"] == 0
-                and self.__timer < self.__wave_time):
-            self.__timer += 1
+        # if (pyxel.frame_count > 0 and pyxel.frame_count % self.__data["game"]["fps"] == 0
+        #         and self.__timer < self.__wave_time):
+        #     self.__timer += 1
         if not self.__service.is_game_over:
             if self.__service.is_over:
                 if pyxel.btnp(pyxel.KEY_RETURN):
@@ -320,8 +319,13 @@ class Board:
         # if pyxel.btn(pyxel.KEY_LSHIFT):
         #     pyxel.text(self.chef_upper.x,self.chef_upper.y-8, "ACTION", 3)
 
+
         pyxel.blt(*self.__data["interface"]["timer"]["position"],*self.__data["interface"]["timer"]["image"],colkey=self.__data["transparent_color"])
-        pyxel.text(*self.__data["interface"]["timer"]["text_pos"], self.frames_to_fulltime(self.__wave_time-self.__timer)[0]+":"+self.frames_to_fulltime(self.__wave_time-self.__timer)[1], self.__data["interface"]["timer"]["text_colour"])
+        # pyxel.text(*self.__data["interface"]["timer"]["text_pos"], self.frames_to_fulltime(self.__wave_time-self.__timer)[0]+":"+self.frames_to_fulltime(self.__wave_time-self.__timer)[1], self.__data["interface"]["timer"]["text_colour"])
+
+        # We take the time left from the service, which is the one that controls the level
+        minutes, seconds = self.frames_to_fulltime(self.__service.time_left)
+        pyxel.text(*self.__data["interface"]["timer"]["text_pos"], minutes + ":" + seconds, self.__data["interface"]["timer"]["text_colour"])
 
         #Just testing the positions for the tickets
         # pyxel.blt(15,5,*(1,0,192,24,24),colkey=0)
