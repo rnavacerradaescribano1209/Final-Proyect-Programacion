@@ -15,6 +15,7 @@ from pan import Pan
 from server import Server
 from service import Service
 from recipe import Recipe
+from return_platform import ReturnPlatform
 
 import json
 
@@ -54,10 +55,16 @@ class Board:
 
         # We create the recipes once, and every station that needs them gets the same list
         self.__recipes = []
-        for info in self.__data["recipes_info"]:
-            self.__recipes.append(Recipe(info, self.__data))
+        for i in self.__data["recipes_info"]:
+            self.__recipes.append(Recipe(i, self.__data))
 
         self.__service = Service(self.__data, self.__recipes)
+
+        # The return platform is created before the squares because the server needs it to know where to send the dirty dishes
+        self.__return_platform = None
+        for i in self.__data["layout"]:
+            if i[0] == 'return_platform':
+                self.__return_platform = ReturnPlatform(i[1], i[2], self.__data)
 
         # We create an emptylist that we will fill with all of our Square objects
         self.__squares = []
@@ -155,7 +162,9 @@ class Board:
         elif name == 'pan':
             result = Pan(x,y,self.__data,self.__recipes)
         elif name == 'server':
-            result = Server(x,y,self.__data,self.__service)
+            result = Server(x,y,self.__data,self.__service,self.__return_platform)
+        elif name == 'return_platform':
+            result = self.__return_platform #Created separately from the other squares
         else:
             result = Square(name,x,y,self.__data)
         return result
@@ -267,6 +276,7 @@ class Board:
 
         # The game advances 1 frame
         self.__service.update()
+        self.__return_platform.update()
 
     def __start_next_level(self):
         '''This method starts the new level'''

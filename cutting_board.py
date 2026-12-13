@@ -32,7 +32,7 @@ class CuttingBoard(Station):
 
             dish.empty()
 
-        elif isinstance(dish, Dish) and len(dish.ingredients)==0:
+        elif isinstance(dish, Dish) and len(dish.ingredients)==0 and not dish.dirty:
             for element in self.__board_ingredients:
                 dish.fill(element)
             self.__board_ingredients = []

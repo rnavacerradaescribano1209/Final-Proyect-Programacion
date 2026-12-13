@@ -36,6 +36,7 @@ class IngredientDispenser(Station):
         :return: the corresponding ingredient in the dish if the chef presents a dish. Otherwise, it does nothing'''
         if not isinstance(dish, Dish|None):
             raise TypeError("The recipient for an ingredient must be a Dish")
-        elif isinstance(dish, Dish):
+        # A dirty dish must be washed before anything is put on it
+        elif isinstance(dish, Dish) and not dish.dirty:
             dish.fill(Ingredient(self.content, self.dictionary))
         return dish

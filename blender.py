@@ -50,7 +50,8 @@ class Blender(Station):
             dish.empty()
             self.__process_all()
         # Case 2: empty dish + something inside -> the chef takes everything out
-        elif dish != None and dish.is_empty and not self.is_empty:
+        # The dish must be clean to take anything out
+        elif dish != None and dish.is_empty and not dish.dirty and not self.is_empty:
             self.__take_out(dish)
         # Any other case: nothing happens and the chef keeps what he had
         return dish

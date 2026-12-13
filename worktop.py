@@ -42,7 +42,8 @@ class Worktop(Station):
         # Case 3: chef with ingredients + dish on the worktop -> he pours them into it
         # Only loose ingredients are poured, never a finished preparation
         elif (dish != None and len(dish.ingredients) > 0
-              and dish.preparation == None and self.__dish.preparation == None):
+              and dish.preparation == None and self.__dish.preparation == None
+              and not self.__dish.dirty):
             for ingredient in dish.ingredients:
                 self.__dish.fill(ingredient)
             dish.empty()

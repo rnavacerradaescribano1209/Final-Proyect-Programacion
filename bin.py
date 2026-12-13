@@ -13,9 +13,11 @@ class Bin(Station):
     def chef_acts(self, dish: Dish | None) -> (Dish | None):
         '''This inherited method is used to empty the dish when the chef acts on the bin
         :param dish: the dish the chef holds, or None if he doesn't hold anything
-        :return: an empty dish, or None if the chef wasn't holding a dish'''
+        :return: an empty (and dirty) dish, or None if the chef wasn't holding a dish'''
         if not isinstance(dish, Dish|None):
             raise TypeError("The bin can only empty a dish.")
-        elif isinstance(dish, Dish):
+        # Only a dish with something in it is emptied, and then it gets dirty
+        elif isinstance(dish, Dish) and not dish.is_empty:
             dish.empty()
+            dish.dirty = True
         return dish

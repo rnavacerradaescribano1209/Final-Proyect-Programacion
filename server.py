@@ -1,6 +1,7 @@
 from station import Station
 from dish import Dish
 from service import Service
+from return_platform import ReturnPlatform
 
 class Server(Station):
     """
@@ -9,14 +10,18 @@ class Server(Station):
     Otherwise it will recieve a failure.
     """
 
-    def __init__(self, x: int, y: int, dictionary: dict, service: Service):
-        '''This is the init method of the Server subclass.
+    def __init__(self, x: int, y: int, dictionary: dict, service: Service, return_platform: ReturnPlatform):
+        '''
+        This is the init method of the Server subclass.
         :param x: the x coord of the delivery counter
         :param y: the y coord of the delivery counter
         :param dictionary: used to access the json constants
-        :param service: the service, which checks the orders and keeps the score'''
+        :param service: the service, which checks the orders and keeps the score
+        :param return_platform: where the dish comes back dirty after being served in case there's more than one
+        '''
         super().__init__('server', x, y, dictionary)
         self.__service = service
+        self.__return_platform = return_platform
 
     def chef_acts(self, dish: Dish | None) -> (Dish | None):
         '''This inherited method hands in the dish when the chef acts on the delivery counter.
@@ -27,6 +32,8 @@ class Server(Station):
             raise TypeError("Only dishes can be handed in")
         elif isinstance(dish, Dish) and not dish.is_empty:
             self.__service.deliver(dish)
-            # The dish disappears in both cases (order completed or failure)
+            # The dish leaves the chef's hands in both cases (order completed or failure)
+            # and comes back dirty to the return platform some time later
+            self.__return_platform.send_back(dish)
             dish = None
         return dish
