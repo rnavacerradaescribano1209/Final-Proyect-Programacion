@@ -106,3 +106,14 @@ class Ingredient:
     def can_be_chopped(self)-> bool:
         '''This auxiliary method will return true or false depending on whether the ingredient can be chopped'''
         return self.name in self.__chopped_ing
+
+    def __eq__(self, other) -> bool:
+        '''This method compares two ingredients. They are equal if they are the same
+        ingredient in the same state (whole/chopped/blended and raw/cooked)
+        :param other: the other ingredient
+        :return: whether both ingredients are equal'''
+        if isinstance(other, Ingredient):
+            return (self.name == other.name and self.chopped == other.chopped
+                    and self.triturated == other.triturated and self.raw == other.raw)
+        else:
+            return NotImplemented

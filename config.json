@@ -120,7 +120,13 @@
 
     "ticket":{
         "base":[1,0,192,24,24],
-        "positions":[[15,5],[50,5],[85,5]]
+        "positions":[[15,5],[50,5],[85,5]],
+        "icon_offset":[4,0],
+        "ingredients_offset":[0,16],
+        "ingredient_scale":0.5,
+        "ingredient_step":8,
+        "counter_offset":[26,9],
+        "counter_colour":0
     },
 
     "game": {"service_time": 180,

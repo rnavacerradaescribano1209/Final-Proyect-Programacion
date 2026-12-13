@@ -8,7 +8,7 @@ class Pan(Station):
     of the pan they become that preparation, and if not they get cooked anyway.
     Everything is taken out together with an empty dish.'''
 
-    def __init__(self, x:int, y:int, dictionary:dict):
+    def __init__(self, x:int, y:int, dictionary:dict, recipes:list):
         '''This is the init method of the Pan subclass.
         :param x: the x coord of the pan
         :param y: the y coord of the pan
@@ -18,6 +18,8 @@ class Pan(Station):
         self.__ingredients = []
         # The name of the recipe made in the pan, or None if there is no recipe
         self.__preparation = None
+        # The list of recipes, to check whether the ingredients form one of them
+        self.__recipes = recipes
 
     @property
     def ingredients(self) -> list:
@@ -82,7 +84,12 @@ class Pan(Station):
         '''This private method will look for a recipe of the pan made with the ingredients inside.
         BLOCK 3: for now it always returns None, so no recipe is ever made.
         :return: the name of the recipe, or None if there is no recipe'''
-        return None
+        result = None
+        # We look for a recipe of this equipment made exactly with the ingredients inside
+        for recipe in self.__recipes:
+            if recipe.matches(self.__ingredients, self.value):
+                result = recipe.name
+        return result
 
     def draw(self):
         '''This method draws the pan and the ingredients inside it'''

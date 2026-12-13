@@ -14,6 +14,7 @@ from blender import Blender
 from pan import Pan
 from server import Server
 from service import Service
+from recipe import Recipe
 
 import json
 
@@ -50,7 +51,13 @@ class Board:
         # Setting the attributes
         self.width = self.__data["screen"]["width"]
         self.height = self.__data["screen"]["height"]
-        self.__service = Service(self.__data)
+
+        # We create the recipes once, and every station that needs them gets the same list
+        self.__recipes = []
+        for info in self.__data["recipes_info"]:
+            self.__recipes.append(Recipe(info, self.__data))
+
+        self.__service = Service(self.__data, self.__recipes)
 
         # We create an emptylist that we will fill with all of our Square objects
         self.__squares = []
@@ -144,9 +151,9 @@ class Board:
         elif name == 'worktop':
             result = Worktop(x,y,self.__data)
         elif name == 'blender':
-            result = Blender(x,y,self.__data)
+            result = Blender(x,y,self.__data,self.__recipes)
         elif name == 'pan':
-            result = Pan(x,y,self.__data)
+            result = Pan(x,y,self.__data,self.__recipes)
         elif name == 'server':
             result = Server(x,y,self.__data,self.__service)
         else:
@@ -327,10 +334,8 @@ class Board:
         minutes, seconds = self.frames_to_fulltime(self.__service.time_left)
         pyxel.text(*self.__data["interface"]["timer"]["text_pos"], minutes + ":" + seconds, self.__data["interface"]["timer"]["text_colour"])
 
-        #Just testing the positions for the tickets
-        # pyxel.blt(15,5,*(1,0,192,24,24),colkey=0)
-        # pyxel.blt(50,5,*(1,0,192,24,24),colkey=0)
-        # pyxel.blt(85,5,*(1,0,192,24,24),colkey=0)
+        # The tickets of the orders waiting
+        self.__service.draw()
 
         # Scores and failures
         interface = self.__data["interface"]
